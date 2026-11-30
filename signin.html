@@ -732,6 +732,30 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
 .sig-prev img{ max-width:100%; max-height:96px; object-fit:contain; }
 .sig-empty{ font-size:12.5px; color:var(--muted); }
 .sig-acts{ display:flex; gap:8px; flex-wrap:wrap; }
+/* --- Сегмент товч (Төрөл: Дэлгүүр/Байгууллага, табууд, тайлангийн горим) --- */
+.seg{ display:inline-flex; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--white); }
+.seg button{ background:none; border:none; padding:7px 14px; font-size:13px; color:var(--muted); border-right:1px solid var(--line); font-family:inherit; }
+.seg button:last-child{ border-right:none; }
+.seg button.on{ background:var(--saddle); color:#fff; font-weight:600; }
+.seg button:focus-visible{ outline:2px solid var(--saddle); outline-offset:-2px; }
+.seg .cnt{ opacity:.75; font-weight:400; margin-left:4px; }
+.badge.ctype-shop{ background:var(--stone-dim); color:var(--ink); }
+.badge.ctype-org{ background:var(--confirmed-bg); color:var(--confirmed-text); }
+/* --- Харьцуулалтын тайлан --- */
+.cmp-table{ width:100%; border-collapse:collapse; margin-bottom:16px; }
+.cmp-table th, .cmp-table td{ padding:9px 12px; border-bottom:1px solid var(--line); font-size:13.5px; }
+.cmp-table th{ font-size:12px; }
+.cmp-table td.num, .cmp-table th.num{ text-align:right; white-space:nowrap; }
+.cmp-share{ display:flex; height:22px; border-radius:var(--radius); overflow:hidden; margin:4px 0 6px; background:var(--stone-dim); }
+.cmp-share > div{ display:flex; align-items:center; justify-content:center; color:#fff; font-size:11.5px; font-weight:600; min-width:0; overflow:hidden; white-space:nowrap; }
+.cmp-c-shop{ background:var(--saddle); }
+.cmp-c-org{ background:var(--confirmed-text); }
+.cmp-legend{ display:flex; gap:16px; font-size:12.5px; color:var(--muted); margin-bottom:6px; }
+.cmp-legend i{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+.rc-bar-track.pair{ gap:2px; }
+.rc-bar-track.pair .rc-bar{ width:50%; }
+.rc-bar.cmp-c-org{ background:var(--confirmed-text); }
+.cmp-h3{ font-size:14px; margin:18px 0 8px; color:var(--muted); }
 
 @page{ margin:14mm 14mm; }
 @media print {
@@ -932,7 +956,7 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
       </button>
       <button data-view="shops">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v10a1 1 0 001 1h14a1 1 0 001-1V9"/><path d="M9 20v-6h6v6"/></svg>
-        Дэлгүүрүүд
+        Харилцагчид
       </button>
       <button data-view="products">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
@@ -994,13 +1018,13 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
         </div>
         <div class="toolbar-row" style="margin-bottom:20px;justify-content:flex-end;">
           <button type="button" class="btn secondary" id="qaAddOrder">+ Захиалга</button>
-          <button type="button" class="btn secondary" id="qaAddShop">+ Дэлгүүр</button>
+          <button type="button" class="btn secondary" id="qaAddShop">+ Харилцагч</button>
           <button type="button" class="btn secondary" id="qaAddProduct">+ Бүтээгдэхүүн</button>
           <button type="button" class="btn secondary" data-goto-view="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Тайлан</button>
         </div>
         <div class="stat-grid">
           <div class="stat-card" style="border-top-color:var(--saddle);">
-            <div class="lbl"><svg class="stat-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v10a1 1 0 001 1h14a1 1 0 001-1V9"/><path d="M9 20v-6h6v6"/></svg>Идэвхтэй дэлгүүр</div>
+            <div class="lbl"><svg class="stat-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v10a1 1 0 001 1h14a1 1 0 001-1V9"/><path d="M9 20v-6h6v6"/></svg>Идэвхтэй харилцагч</div>
             <div class="val" id="statShops">0</div>
             <div class="stat-sub" id="statShopsNew"></div>
           </div>
@@ -1043,7 +1067,7 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
           <div class="panel-head"><h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="M8.5 13l-1.5 7 5-3 5 3-1.5-7"/></svg>Шилдэг гүйцэтгэл</h2><span style="font-size:12px;color:var(--muted);">Сүүлийн 30 хоног</span></div>
           <div class="report-2col" style="padding:16px 20px;">
             <div>
-              <h3 style="font-size:13px;margin-bottom:8px;color:var(--muted);">Шилдэг дэлгүүр</h3>
+              <h3 style="font-size:13px;margin-bottom:8px;color:var(--muted);">Шилдэг харилцагч</h3>
               <div id="dashTopShops"></div>
             </div>
             <div>
@@ -1064,10 +1088,10 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
         </div>
         <div class="dash-row">
           <div class="panel" id="inactiveShopsPanel" style="display:none;">
-            <div class="panel-head"><h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Идэвхгүй болсон дэлгүүрүүд</h2><button type="button" class="panel-link" data-goto-view="shops">Бүгдийг харах →</button></div>
+            <div class="panel-head"><h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Идэвхгүй болсон харилцагчид</h2><button type="button" class="panel-link" data-goto-view="shops">Бүгдийг харах →</button></div>
             <div style="overflow-x:auto;">
             <table class="mobile-card-table">
-              <thead><tr><th>Дэлгүүр</th><th>Аймаг</th><th>Сүүлд захиалсан</th><th>Хоног</th><th>Түүхэн дүн</th><th></th></tr></thead>
+              <thead><tr><th>Харилцагч</th><th>Аймаг</th><th>Сүүлд захиалсан</th><th>Хоног</th><th>Түүхэн дүн</th><th></th></tr></thead>
               <tbody id="inactiveShopsBody"></tbody>
             </table>
             </div>
@@ -1076,7 +1100,7 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
             <div class="panel-head"><h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l10 18H2z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg>Баталгаажуулах шаардлагатай</h2><button type="button" class="panel-link" data-goto-view="orders" data-goto-filter-id="orderStatusFilter" data-goto-filter-val="new">Бүгдийг харах →</button></div>
             <div style="overflow-x:auto;">
             <table class="mobile-card-table">
-              <thead><tr><th>№</th><th>Огноо</th><th>Дэлгүүр</th><th>Дүн</th><th></th></tr></thead>
+              <thead><tr><th>№</th><th>Огноо</th><th>Харилцагч</th><th>Дүн</th><th></th></tr></thead>
               <tbody id="pendingConfirmBody"></tbody>
             </table>
             </div>
@@ -1086,7 +1110,7 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
           <div class="panel-head"><h2><svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2v20l3-2 3 2 3-2 3 2V2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>Сүүлийн захиалгууд</h2><button type="button" class="panel-link" data-goto-view="orders">Бүгдийг харах →</button></div>
           <div style="overflow-x:auto;">
           <table class="mobile-card-table">
-            <thead><tr><th>№</th><th>Огноо</th><th>Дэлгүүр</th><th>Бүтээгдэхүүн</th><th>Тоо</th><th>Дүн</th><th>Төлөв</th></tr></thead>
+            <thead><tr><th>№</th><th>Огноо</th><th>Харилцагч</th><th>Бүтээгдэхүүн</th><th>Тоо</th><th>Дүн</th><th>Төлөв</th></tr></thead>
             <tbody id="recentOrdersBody"></tbody>
           </table>
           </div>
@@ -1097,15 +1121,16 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
       <section class="view" id="view-shops">
         <div class="panel">
           <div class="panel-head">
-            <h2>Дэлгүүрүүд</h2>
+            <h2>Харилцагчид</h2>
             <div class="toolbar-row">
-              <input type="text" class="search" id="shopSearch" placeholder="Дэлгүүр хайх...">
+              <div class="seg" id="shopTypeTabs" role="group" aria-label="Төрлөөр шүүх"><button type="button" data-v="all" class="on">Бүгд<span class="cnt" id="shopTabCntAll"></span></button><button type="button" data-v="shop">Дэлгүүр<span class="cnt" id="shopTabCntShop"></span></button><button type="button" data-v="org">Байгууллага<span class="cnt" id="shopTabCntOrg"></span></button></div>
+              <input type="text" class="search" id="shopSearch" placeholder="Харилцагч хайх...">
               <label class="mobile-select-all"><input type="checkbox" id="shopsSelectAllMobile"> Бүгдийг сонгох</label>
               <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap;">
                 <input type="checkbox" id="shopShowArchived"> Архивласан харуулах
               </label>
               <button class="btn secondary" id="importShopsBtn">Excel-с импортлох</button>
-              <button class="btn" id="addShopBtn">+ Дэлгүүр нэмэх</button>
+              <button class="btn" id="addShopBtn">+ Харилцагч нэмэх</button>
             </div>
           </div>
           <div class="bulk-bar" id="shopsBulkBar" style="display:none;padding:10px 20px;background:var(--stone-dim);border-bottom:1px solid var(--line);align-items:center;gap:12px;font-size:13px;">
@@ -1117,7 +1142,7 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
           </div>
           <div style="overflow-x:auto;">
           <table class="mobile-card-table">
-            <thead><tr><th style="width:26px;"><input type="checkbox" id="shopsSelectAll"></th><th>Нэр</th><th>Аймаг</th><th>Сум</th><th>Ангилал</th><th>Холбоо барих</th><th>Утас</th><th>Facebook</th><th></th></tr></thead>
+            <thead><tr><th style="width:26px;"><input type="checkbox" id="shopsSelectAll"></th><th>Нэр</th><th>Төрөл</th><th>Аймаг/Нийслэл</th><th>Сум</th><th>Холбоо барих</th><th>Утас</th><th>Facebook / Имэйл</th><th></th></tr></thead>
             <tbody id="shopsBody"></tbody>
           </table>
           </div>
@@ -1163,9 +1188,9 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
           <div class="panel-head">
             <h2>Захиалгууд</h2>
             <div class="toolbar-row">
-              <input type="text" class="search" id="orderSearch" placeholder="Хайх (дэлгүүр, бараа, дугаар)...">
+              <input type="text" class="search" id="orderSearch" placeholder="Хайх (харилцагч, бараа, дугаар)...">
               <label class="mobile-select-all"><input type="checkbox" id="ordersSelectAllMobile"> Бүгдийг сонгох</label>
-              <select class="search" id="orderShopFilterSelect"><option value="">Бүх дэлгүүр</option></select>
+              <select class="search" id="orderShopFilterSelect"><option value="">Бүх харилцагч</option></select>
               <select class="search" id="orderDateFilter">
                 <option value="all">Бүх хугацаа</option>
                 <option value="today">Өнөөдөр</option>
@@ -1196,7 +1221,7 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
           </div>
           <div style="overflow-x:auto;">
           <table class="mobile-card-table">
-            <thead><tr><th style="width:26px;"><input type="checkbox" id="ordersSelectAll"></th><th>№</th><th>Огноо</th><th>Дэлгүүр</th><th>Бараа</th><th>Тоо</th><th>Дүн</th><th>Төлөв</th><th></th></tr></thead>
+            <thead><tr><th style="width:26px;"><input type="checkbox" id="ordersSelectAll"></th><th>№</th><th>Огноо</th><th>Харилцагч</th><th>Бараа</th><th>Тоо</th><th>Дүн</th><th>Төлөв</th><th></th></tr></thead>
             <tbody id="ordersBody"></tbody>
           </table>
           </div>
@@ -1208,6 +1233,7 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
         <div class="panel">
           <div class="panel-head">
             <h2>Нэгтгэл тайлан</h2>
+            <div class="seg" id="reportModeSeg" role="group" aria-label="Тайлангийн төрөл"><button type="button" data-v="unified" class="on">Нэгдсэн</button><button type="button" data-v="compare">Харьцуулалт</button></div>
             <div class="export-row">
               <button class="btn secondary" id="exportCsvBtn">CSV татах</button>
               <button class="btn secondary" id="printReportBtn">🖨 Хэвлэх / PDF татах</button>
@@ -1222,7 +1248,12 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
               <option value="30d">Сүүлийн 30 хоног</option>
               <option value="month">Энэ сар</option>
             </select>
-            <select class="search" id="reportShopFilter"><option value="">Бүх дэлгүүр</option></select>
+            <select class="search" id="reportTypeFilter">
+              <option value="">Бүх төрөл</option>
+              <option value="shop">Дэлгүүр</option>
+              <option value="org">Байгууллага</option>
+            </select>
+            <select class="search" id="reportShopFilter"><option value="">Бүх харилцагч</option></select>
             <select class="search" id="reportAimagFilter"><option value="">Бүх аймаг</option></select>
             <select class="search" id="reportProductFilter"><option value="">Бүх бараа</option></select>
             <select class="search" id="reportStatusFilter">
@@ -1235,6 +1266,8 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
             </select>
           </div>
 
+          <div id="reportCompare" style="display:none;padding:16px 20px 20px;"></div>
+          <div id="reportUnified">
           <div class="report-kpis">
             <div class="report-kpi"><div class="rk-label">Нийт борлуулалт</div><div class="rk-val" id="repKpiRevenue">—</div><div class="kpi-delta" id="repKpiRevenueDelta"></div></div>
             <div class="report-kpi"><div class="rk-label">Захиалга</div><div class="rk-val" id="repKpiOrders">—</div><div class="kpi-delta" id="repKpiOrdersDelta"></div></div>
@@ -1258,7 +1291,7 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
               <div id="repTopProducts"></div>
             </div>
             <div>
-              <h3 style="font-size:14px;margin-bottom:8px;color:var(--muted);">Шилдэг дэлгүүр</h3>
+              <h3 style="font-size:14px;margin-bottom:8px;color:var(--muted);">Шилдэг харилцагч</h3>
               <div id="repTopShops"></div>
             </div>
           </div>
@@ -1269,10 +1302,10 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
               <div id="repAbcBody"></div>
             </div>
             <div>
-              <h3 style="font-size:14px;margin-bottom:8px;color:var(--muted);">Дэлгүүрийн сегмент (одоогийн шүүлтүүрийн хугацаанд)</h3>
+              <h3 style="font-size:14px;margin-bottom:8px;color:var(--muted);">Харилцагчийн сегмент (одоогийн шүүлтүүрийн хугацаанд)</h3>
               <div style="overflow-x:auto;max-height:280px;overflow-y:auto;">
               <table class="aimag-table mobile-card-table">
-                <thead><tr><th>Дэлгүүр</th><th>Сегмент</th><th class="num">Сүүлд (хоног)</th><th class="num">Захиалга</th><th class="num">Дүн (₮)</th></tr></thead>
+                <thead><tr><th>Харилцагч</th><th>Сегмент</th><th class="num">Сүүлд (хоног)</th><th class="num">Захиалга</th><th class="num">Дүн (₮)</th></tr></thead>
                 <tbody id="repRfmBody"></tbody>
               </table>
               </div>
@@ -1292,7 +1325,7 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
           <div style="overflow-x:auto;padding:0 20px 20px;">
             <h3 style="font-size:14px;margin-bottom:8px;color:var(--muted);">Аймгаар нэгтгэсэн</h3>
             <table class="aimag-table mobile-card-table">
-              <thead><tr><th>Аймаг</th><th class="num">Дэлгүүр</th><th class="num">Захиалга</th><th class="num">Нийт дүн (₮)</th></tr></thead>
+              <thead><tr><th>Аймаг</th><th class="num">Харилцагч</th><th class="num">Захиалга</th><th class="num">Нийт дүн (₮)</th></tr></thead>
               <tbody id="reportsBody"></tbody>
             </table>
           </div>
@@ -1304,6 +1337,7 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
             </div>
             <button class="btn secondary" id="aiInsightBtn" style="margin-top:12px;">Дүгнэлт гаргах</button>
             <div style="font-size:11.5px;color:var(--muted);margin-top:6px;">Тайлангийн одоогийн шүүлтүүрт тулгуурлан статистик тоймыг (нийт борлуулалт, захиалгын тоо, шилдэг дэлгүүр/бараа, аймгийн задаргаа, размерын эрэлт, цуцлалтын шалтгаан) гадаад AI үйлчилгээ рүү илгээж автомат дүгнэлт гаргана. Цуцлалтын шалтгаан талбарт хэрэглэгчийн нэр/утас зэрэг хувийн мэдээлэл бичихээс зайлсхийнэ үү. Товч дарах бүрд 1 удаа дуудагдана.</div>
+          </div>
           </div>
         </div>
       </section>
@@ -1438,30 +1472,30 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
 
 <div class="overlay" id="shopModal">
   <div class="modal">
-    <div class="modal-head"><h3 id="shopModalTitle">Дэлгүүр нэмэх</h3><button class="modal-close" data-close="shopModal">&times;</button></div>
+    <div class="modal-head"><h3 id="shopModalTitle">Харилцагч нэмэх</h3><button class="modal-close" data-close="shopModal">&times;</button></div>
     <div class="modal-body">
       <input type="hidden" id="shopId">
-      <div class="field"><label for="shopName">Дэлгүүрийн нэр *</label><input type="text" id="shopName"></div>
+      <div class="field"><label>Төрөл</label>
+        <div class="seg" id="shopTypeSeg" role="group" aria-label="Харилцагчийн төрөл"><button type="button" data-v="shop" class="on">Дэлгүүр</button><button type="button" data-v="org">Байгууллага</button></div>
+        <input type="hidden" id="shopType" value="shop">
+      </div>
+      <div class="field"><label for="shopName" id="shopNameLabel">Дэлгүүрийн нэр *</label><input type="text" id="shopName"></div>
       <div class="field-row">
-        <div class="field"><label for="shopAimag">Аймаг *</label><input type="text" id="shopAimag" placeholder="жиш: Дархан-Уул"></div>
-        <div class="field"><label for="shopSum">Сум</label><input type="text" id="shopSum"></div>
+        <div class="field"><label for="shopAimag" id="shopAimagLabel">Аймаг/Нийслэл *</label><input type="text" id="shopAimag" placeholder="жиш: Дархан-Уул"></div>
+        <div class="field" data-only="shop"><label for="shopSum">Сум</label><input type="text" id="shopSum"></div>
       </div>
       <div class="field-row">
-        <div class="field"><label for="shopCategory">Ангилал</label>
-          <select id="shopCategory">
-            <option value="domestic">Дотоодын дэлгүүр</option>
-            <option value="foreign">Гадны дэлгүүр</option>
-          </select>
-        </div>
         <div class="field"><label for="shopContact">Холбоо барих хүн</label><input type="text" id="shopContact"></div>
+        <div class="field" data-only="org"><label for="shopPosition">Албан тушаал</label><input type="text" id="shopPosition"></div>
       </div>
       <div class="field-row">
-        <div class="field"><label for="shopPhone1">Утас 1</label><input type="text" id="shopPhone1" placeholder="99001122"></div>
-        <div class="field"><label for="shopPhone2">Утас 2</label><input type="text" id="shopPhone2" placeholder="(заавал биш)"></div>
+        <div class="field"><label for="shopPhone1" id="shopPhone1Label">Утас 1</label><input type="text" id="shopPhone1" placeholder="99001122"></div>
+        <div class="field" data-only="shop"><label for="shopPhone2">Утас 2</label><input type="text" id="shopPhone2" placeholder="(заавал биш)"></div>
       </div>
-      <div class="field"><label for="shopRegister">Регистрийн №</label><input type="text" id="shopRegister" maxlength="20" autocomplete="off" placeholder="(заавал биш — зарлагын баримтад хэвлэгдэнэ)"></div>
-      <div class="field"><label for="shopFacebook">Facebook хуудас</label><input type="url" id="shopFacebook" placeholder="https://facebook.com/..."></div>
-      <div class="field"><label for="shopAddress">Байршил хаяг</label><input type="text" id="shopAddress"></div>
+      <div class="field"><label for="shopRegister" id="shopRegisterLabel">Регистрийн №</label><input type="text" id="shopRegister" maxlength="20" autocomplete="off" placeholder="(заавал биш — зарлагын баримтад хэвлэгдэнэ)"></div>
+      <div class="field" data-only="org"><label for="shopEmail">Имэйл</label><input type="email" id="shopEmail" autocomplete="off" placeholder="name@company.mn"></div>
+      <div class="field" data-only="shop"><label for="shopFacebook">Facebook хуудас</label><input type="url" id="shopFacebook" placeholder="https://facebook.com/..."></div>
+      <div class="field"><label for="shopAddress" id="shopAddressLabel">Байршил хаяг</label><input type="text" id="shopAddress"></div>
       <div class="field"><label for="shopNotes">Тэмдэглэл</label><textarea id="shopNotes" rows="2"></textarea></div>
     </div>
     <div class="modal-foot">
@@ -1531,13 +1565,13 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
 
 <div class="overlay" id="shopImportModal">
   <div class="modal" style="max-width:760px;">
-    <div class="modal-head"><h3>Excel-с дэлгүүр импортлох</h3><button class="modal-close" data-close="shopImportModal">&times;</button></div>
+    <div class="modal-head"><h3>Excel-с харилцагч импортлох</h3><button class="modal-close" data-close="shopImportModal">&times;</button></div>
     <div class="modal-body">
       <div class="field">
         <label for="shopImportFile">Excel файл сонгох (.xlsx)</label>
         <input type="file" id="shopImportFile" accept=".xlsx,.xls">
         <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">
-          Багана: Дэлгүүрийн нэр, Аймаг, Сум, Ангилал, Холбоо барих хүн, Утас 1, Утас 2, Регистрийн №, Facebook, Байршил хаяг, Тэмдэглэл — эхний мөр толгой байх ёстой. Ангилал баганад "Дотоодын дэлгүүр" эсвэл "Гадны дэлгүүр" гэж бичнэ.
+          Багана: Төрөл, Нэр, Аймаг/Нийслэл, Сум, Холбоо барих хүн, Албан тушаал, Утас 1, Утас 2, Регистрийн №, Имэйл, Facebook, Хаяг, Тэмдэглэл — эхний мөр толгой байх ёстой. "Төрөл" баганад "Дэлгүүр" эсвэл "Байгууллага" гэж бичнэ (хоосон бол Дэлгүүр). Байгууллагад Регистрийн № заавал, Аймаг заавал биш.
         </div>
         <button type="button" class="btn secondary" id="downloadShopImportTemplateBtn" style="margin-top:10px;">Жишээ Excel файл татах</button>
       </div>
@@ -1550,7 +1584,7 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
         </div>
         <div style="max-height:340px;overflow:auto;border:1px solid var(--line);">
           <table>
-            <thead><tr><th style="width:34px;"></th><th>Төлөв</th><th>Нэр</th><th>Аймаг</th><th>Ангилал</th><th>Утас</th></tr></thead>
+            <thead><tr><th style="width:34px;"></th><th>Төлөв</th><th>Нэр</th><th>Аймаг/Нийслэл</th><th>Төрөл</th><th>Утас</th></tr></thead>
             <tbody id="shopImportBody"></tbody>
           </table>
         </div>
@@ -1595,7 +1629,10 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
     <div class="modal-body">
       <input type="hidden" id="orderId">
       <div class="field-row">
-        <div class="field"><label for="orderShop">Дэлгүүр *</label><select id="orderShop"></select></div>
+        <div class="field"><label for="orderShop" id="orderShopLabel">Дэлгүүр *</label>
+          <div class="seg" id="orderCustSeg" role="group" aria-label="Харилцагчийн төрөл" style="margin-bottom:6px;"><button type="button" data-v="shop" class="on">Дэлгүүр</button><button type="button" data-v="org">Байгууллага</button></div>
+          <input type="hidden" id="orderCustType" value="shop">
+          <select id="orderShop"></select></div>
         <div class="field"><label for="orderDate">Огноо</label><input type="date" id="orderDate"></div>
       </div>
 
@@ -1741,7 +1778,34 @@ let saveTimer = null;
 let data = { shops: [], products: [], orders: [], tombstones: {}, nextOrderNo: 1 };
 
 const STATUS_LABEL = { new:'Шинэ', confirmed:'Батлагдсан', shipping:'Хүргэлтэд', done:'Дууссан', cancelled:'Цуцлагдсан' };
-const SHOP_CATEGORY_LABEL = { domestic:'Дотоодын дэлгүүр', foreign:'Гадны дэлгүүр' };
+// Харилцагчийн төрөл: 'shop' (дэлгүүр, анхдагч) | 'org' (байгууллага).
+// type талбаргүй хуучин бичлэг = дэлгүүр. ("Дотоодын/Гадны" ангилал 2026-12-01-нд хасагдсан.)
+const CUST_TYPE_LABEL = { shop:'Дэлгүүр', org:'Байгууллага' };
+function custType(s){ return s && s.type === 'org' ? 'org' : 'shop'; }
+function orderCustType(o){
+  const s = data.shops.find(x=>x.id===o.shopId);
+  return s ? custType(s) : (o.shopType === 'org' ? 'org' : 'shop');
+}
+// Сегмент товчлуурыг (div.seg > button[data-v]) утгатай нь холбоно.
+function wireSeg(segId, onChange){
+  const seg = document.getElementById(segId);
+  if (!seg) return;
+  seg.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-v]');
+    if (!b || b.disabled) return;
+    setSeg(segId, b.dataset.v);
+    onChange(b.dataset.v);
+  });
+}
+function setSeg(segId, v){
+  const seg = document.getElementById(segId);
+  if (!seg) return;
+  seg.querySelectorAll('button[data-v]').forEach(b => {
+    const on = b.dataset.v === v;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
 const STATUS_CLASS = { new:'new', confirmed:'confirmed', shipping:'shipping', done:'done', cancelled:'cancelled' };
 
 /* ---------------- Хуучин форматын өгөгдлийг шинэчлэх ---------------- */
@@ -1855,7 +1919,7 @@ const bulkSelection = { shops: new Set(), products: new Set(), orders: new Set()
 const PRODUCTS_PAGE_SIZE = 20;
 let productsPage = 1;
 const bulkLastRows = { shops: [], products: [], orders: [] };
-const BULK_LABELS = { shops: 'дэлгүүр', products: 'бараа', orders: 'захиалга' };
+const BULK_LABELS = { shops: 'харилцагч', products: 'бараа', orders: 'захиалга' };
 const BULK_ARR_NAME = { shops: 'shops', products: 'products', orders: 'orders' };
 
 function updateBulkBar(entity){
@@ -3577,7 +3641,7 @@ document.getElementById('backupRestoreFile').addEventListener('change', (e) => {
 /* ---------------- Navigation ---------------- */
 const VIEW_META = {
   dashboard: { title: 'Хяналтын самбар', sub: 'Ерөнхий тойм' },
-  shops: { title: 'Дэлгүүрүүд', sub: 'Харилцагч дэлгүүрийн бүртгэл' },
+  shops: { title: 'Харилцагчид', sub: 'Дэлгүүр, байгууллагын бүртгэл' },
   products: { title: 'Бүтээгдэхүүн', sub: 'Барааны бүртгэл' },
   orders: { title: 'Захиалгууд', sub: 'Захиалгын удирдлага' },
   reports: { title: 'Нэгтгэл тайлан', sub: 'Шүүлт, тренд, шилдэг үзүүлэлт' },
@@ -3847,7 +3911,7 @@ function renderInactiveShops(precomputedList){
   if (!list.length) { setPanelVisible(panel, false); return; }
   setPanelVisible(panel, true);
   body.innerHTML = list.map(x => `<tr class="inactive-shop-row">
-    <td data-label="Дэлгүүр">${esc(x.shop.name)}</td>
+    <td data-label="Харилцагч">${esc(x.shop.name)}</td>
     <td data-label="Аймаг">${esc(x.shop.aimag||'—')}</td>
     <td data-label="Сүүлд захиалсан">${x.lastOrderDate ? esc(x.lastOrderDate) : 'Захиалга өгөөгүй'}</td>
     <td data-label="Хоног">${x.daysSince != null ? x.daysSince : '—'}</td>
@@ -3882,8 +3946,8 @@ function renderTodaySummary(activeOrders, precomputedInactiveCount){
     actions.push(`<button type="button" class="btn secondary" data-goto-view="orders" data-goto-filter-id="orderStatusFilter" data-goto-filter-val="new">Захиалга шалгах</button>`);
   }
   if (inactiveCount > 0) {
-    text += ` Идэвхгүй болсон <strong>${inactiveCount}</strong> дэлгүүр байна.`;
-    actions.push(`<button type="button" class="btn secondary" data-scroll-to="inactiveShopsPanel">Идэвхгүй дэлгүүр харах</button>`);
+    text += ` Идэвхгүй болсон <strong>${inactiveCount}</strong> харилцагч байна.`;
+    actions.push(`<button type="button" class="btn secondary" data-scroll-to="inactiveShopsPanel">Идэвхгүй харилцагч харах</button>`);
   }
   if (newCount === 0 && inactiveCount === 0) {
     text += ' Онцгой анхаарах зүйл алга — бүх зүйл хэвийн байна 👍';
@@ -3953,7 +4017,7 @@ function renderDashboard(){
     return `<tr>
       <td data-label="№">${o.orderNo ? '№'+esc(o.orderNo) : '—'}</td>
       <td data-label="Огноо">${esc(o.orderDate||'—')}</td>
-      <td data-label="Дэлгүүр">${shop ? esc(shop.name) : (o.shopName ? esc(o.shopName) : '—')}</td>
+      <td data-label="Харилцагч">${shop ? esc(shop.name) : (o.shopName ? esc(o.shopName) : '—')}</td>
       <td data-label="Бүтээгдэхүүн">${orderItemsSummary(o)}</td>
       <td data-label="Тоо">${orderItemsQtySum(o)}</td>
       <td data-label="Дүн">${money(o.total)} ₮</td>
@@ -3974,7 +4038,7 @@ function renderPendingConfirm(){
     return `<tr>
       <td data-label="№">${o.orderNo ? '№'+esc(o.orderNo) : '—'}</td>
       <td data-label="Огноо">${esc(o.orderDate||'—')}</td>
-      <td data-label="Дэлгүүр">${shop ? esc(shop.name) : (o.shopName ? esc(o.shopName) : '—')}</td>
+      <td data-label="Харилцагч">${shop ? esc(shop.name) : (o.shopName ? esc(o.shopName) : '—')}</td>
       <td data-label="Дүн">${money(o.total)} ₮</td>
       <td style="text-align:right;white-space:nowrap;">
         <button class="rowbtn rowbtn-confirm" onclick="quickConfirmOrder('${escJsArg(o.id)}')">Батлах</button>
@@ -3993,16 +4057,27 @@ function quickConfirmOrder(id){
   toast('Захиалга батлагдлаа', 'ok');
 }
 
+let shopTypeTab = 'all';   // 'all' | 'shop' | 'org'
+wireSeg('shopTypeTabs', (v) => { shopTypeTab = v; clearBulkSelection('shops'); renderShops(); });
 function renderShops(){
   const q = (document.getElementById('shopSearch').value||'').toLowerCase();
   const showArchived = document.getElementById('shopShowArchived').checked;
   const body = document.getElementById('shopsBody');
-  const rows = data.shops.filter(s => !!s.archived === showArchived && (!q || ((s.name||'')+(s.aimag||'')+(s.sum||'')).toLowerCase().includes(q)));
+  const inArchiveScope = data.shops.filter(s => !!s.archived === showArchived);
+  const cnt = { all: inArchiveScope.length, shop: 0, org: 0 };
+  inArchiveScope.forEach(s => { cnt[custType(s)]++; });
+  document.getElementById('shopTabCntAll').textContent = cnt.all;
+  document.getElementById('shopTabCntShop').textContent = cnt.shop;
+  document.getElementById('shopTabCntOrg').textContent = cnt.org;
+  const rows = inArchiveScope.filter(s => (shopTypeTab === 'all' || custType(s) === shopTypeTab)
+    && (!q || ((s.name||'')+' '+(s.aimag||'')+' '+(s.sum||'')+' '+(s.contact||'')+' '+(s.register||'')).toLowerCase().includes(q)));
   bulkLastRows.shops = rows.map(s=>s.id);
   pruneBulkSelection('shops');
   body.innerHTML = rows.length ? rows.map(s => {
     const phones = [s.phone1, s.phone2].filter(Boolean).join(' / ') || '—';
-    const fb = isSafeHttpsUrl(s.facebook) ? `<a href="${esc(s.facebook)}" target="_blank" rel="noopener" title="Facebook хуудас руу очих" style="color:var(--saddle);font-weight:600;">FB ↗</a>` : '—';
+    const isOrg = custType(s) === 'org';
+    const fb = isOrg ? (s.email ? esc(s.email) : '—')
+      : (isSafeHttpsUrl(s.facebook) ? `<a href="${esc(s.facebook)}" target="_blank" rel="noopener" title="Facebook хуудас руу очих" style="color:var(--saddle);font-weight:600;">FB ↗</a>` : '—');
     const actions = showArchived
       ? `<button class="rowbtn rowbtn-view" onclick="viewShop('${escJsArg(s.id)}')">Харах</button>
          <button class="rowbtn rowbtn-restore" onclick="restoreShop('${escJsArg(s.id)}')">Сэргээх</button>
@@ -4014,15 +4089,15 @@ function renderShops(){
     <tr>
       <td data-label="Сонгох"><input type="checkbox" class="shopRowChk" data-id="${esc(s.id)}" ${bulkSelection.shops.has(s.id)?'checked':''}></td>
       <td data-label="Нэр">${esc(s.name)}</td>
-      <td data-label="Аймаг">${esc(s.aimag||'—')}</td>
+      <td data-label="Төрөл"><span class="badge ctype-${isOrg?'org':'shop'}">${CUST_TYPE_LABEL[isOrg?'org':'shop']}</span></td>
+      <td data-label="Аймаг/Нийслэл">${esc(s.aimag||'—')}</td>
       <td data-label="Сум">${esc(s.sum||'—')}</td>
-      <td data-label="Ангилал">${SHOP_CATEGORY_LABEL[s.category] || SHOP_CATEGORY_LABEL.domestic}</td>
-      <td data-label="Холбоо барих">${esc(s.contact||'—')}</td>
+      <td data-label="Холбоо барих">${esc(s.contact||'—')}${isOrg && s.position ? `<div style="font-size:11.5px;color:var(--muted);">${esc(s.position)}</div>` : ''}</td>
       <td data-label="Утас">${esc(phones)}</td>
-      <td data-label="Facebook">${fb}</td>
+      <td data-label="${isOrg?'Имэйл':'Facebook'}">${fb}</td>
       <td style="text-align:right;white-space:nowrap;">${actions}</td>
     </tr>`;
-  }).join('') : `<tr class="empty-row"><td colspan="9">${showArchived ? 'Архивласан дэлгүүр алга' : 'Дэлгүүр бүртгэгдээгүй байна'}</td></tr>`;
+  }).join('') : `<tr class="empty-row"><td colspan="9">${showArchived ? 'Архивласан харилцагч алга' : (q || shopTypeTab !== 'all' ? 'Тохирох харилцагч алга' : 'Харилцагч бүртгэгдээгүй байна')}</td></tr>`;
   wireBulkCheckboxes('shops', 'shopRowChk', ['shopsSelectAll', 'shopsSelectAllMobile']);
   updateBulkBar('shops');
 }
@@ -4094,7 +4169,7 @@ function renderProductsPagination(totalRows, totalPages){
 function populateOrderShopFilterOptions(){
   const sel = document.getElementById('orderShopFilterSelect');
   const cur = sel.value;
-  sel.innerHTML = '<option value="">Бүх дэлгүүр</option>' + data.shops.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+  sel.innerHTML = '<option value="">Бүх харилцагч</option>' + data.shops.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
   if (cur) sel.value = cur;
 }
 function renderOrders(){
@@ -4137,7 +4212,7 @@ function renderOrders(){
       <td data-label="Сонгох"><input type="checkbox" class="orderRowChk" data-id="${esc(o.id)}" ${bulkSelection.orders.has(o.id)?'checked':''}></td>
       <td data-label="№">${o.orderNo ? '№'+esc(o.orderNo) : '—'}</td>
       <td data-label="Огноо">${esc(o.orderDate||'—')}</td>
-      <td data-label="Дэлгүүр">${shop ? esc(shop.name) : (o.shopName ? esc(o.shopName) : '—')}</td>
+      <td data-label="Харилцагч">${shop ? esc(shop.name) : (o.shopName ? esc(o.shopName) : '—')}</td>
       <td data-label="Бараа">${orderItemsSummary(o, 3)}</td>
       <td data-label="Тоо">${orderItemsQtySum(o)}</td>
       <td data-label="Дүн">${money(o.total)} ₮</td>
@@ -4161,8 +4236,9 @@ function getDateRangeBounds(preset){
   // Захиалгууд/Тайлангийн жагсаалтаас бүрмөсөн алга болдог байв.
   return { start, end: start ? todayStr() : null };
 }
-function filterOrdersByRange(rangeStart, rangeEnd, shopSel, aimagSel, productSel, statusSel){
+function filterOrdersByRange(rangeStart, rangeEnd, shopSel, aimagSel, productSel, statusSel, typeSel){
   return data.orders.filter(o => {
+    if (typeSel && orderCustType(o) !== typeSel) return false;
     // Dashboard/Захиалгууд-тай тоо зөрөхгүйн тулд архивлагдсан захиалгыг эндээс ч
     // хасна — өмнө нь энэ шалгалт байхгүй байсан тул тайлан архивлагдсан
     // захиалгыг ч оруулж тоолдог байв (бусад дэлгэц бүгд !o.archived ашигладаг).
@@ -4185,14 +4261,16 @@ function getCurrentReportFilters(){
     shopSel: document.getElementById('reportShopFilter').value,
     aimagSel: document.getElementById('reportAimagFilter').value,
     productSel: document.getElementById('reportProductFilter').value,
-    statusSel: document.getElementById('reportStatusFilter').value
+    statusSel: document.getElementById('reportStatusFilter').value,
+    // Харьцуулалтын горимд төрөл/харилцагчаар шүүхгүй (хоёр төрлийг зэрэгцүүлнэ).
+    typeSel: reportMode === 'compare' ? '' : document.getElementById('reportTypeFilter').value
   };
 }
 function getReportFilteredOrders(){
   const rangeSel = document.getElementById('reportDateRange').value;
   const { start, end } = getDateRangeBounds(rangeSel);
   const f = getCurrentReportFilters();
-  return filterOrdersByRange(start, end, f.shopSel, f.aimagSel, f.productSel, f.statusSel);
+  return filterOrdersByRange(start, end, f.shopSel, f.aimagSel, f.productSel, f.statusSel, f.typeSel);
 }
 function getPreviousPeriodOrders(){
   // Одоо сонгосон хугацааны шууд өмнөх, ижил уртын мөчлөгийг тооцоолж, ижил
@@ -4207,13 +4285,15 @@ function getPreviousPeriodOrders(){
   const prevEnd = new Date(startDate.getTime() - 86400000);
   const prevStart = new Date(prevEnd.getTime() - (spanDays-1)*86400000);
   const f = getCurrentReportFilters();
-  return filterOrdersByRange(localDateStr(prevStart), localDateStr(prevEnd), f.shopSel, f.aimagSel, f.productSel, f.statusSel);
+  return filterOrdersByRange(localDateStr(prevStart), localDateStr(prevEnd), f.shopSel, f.aimagSel, f.productSel, f.statusSel, f.typeSel);
 }
 function populateReportFilterOptions(){
   const shopSel = document.getElementById('reportShopFilter');
   const curShop = shopSel.value;
-  shopSel.innerHTML = '<option value="">Бүх дэлгүүр</option>' + data.shops.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+  const typeF = document.getElementById('reportTypeFilter').value;
+  shopSel.innerHTML = '<option value="">Бүх харилцагч</option>' + data.shops.filter(s => !typeF || custType(s) === typeF).map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
   if (curShop) shopSel.value = curShop;
+  if (shopSel.value !== curShop) shopSel.value = '';   // өөр төрлийн харилцагч сонгогдсон байсан
 
   const aimagSel = document.getElementById('reportAimagFilter');
   const curAimag = aimagSel.value;
@@ -4231,9 +4311,10 @@ function populateReportFilterOptions(){
 }
 // ---- Аймгийн задаргаа: тооцоолол тусад нь, Тайлан (хүснэгт) ба Dashboard
 // (horizontal bar жагсаалт) хоёулаа дахин ашиглана.
-function computeAimagBreakdown(orders){
+function computeAimagBreakdown(orders, typeSel){
   const map = {};
   data.shops.forEach(s => {
+    if (typeSel && custType(s) !== typeSel) return;
     const key = s.aimag || 'Тодорхойгүй';
     if (!map[key]) map[key] = { shops: new Set(), orders: 0, total: 0 };
     map[key].shops.add(s.id);
@@ -4459,7 +4540,7 @@ function renderReportRFM(orders){
   });
   rows.sort((a,b) => b.monetary - a.monetary);
   host.innerHTML = rows.map(r => `<tr>
-    <td data-label="Дэлгүүр">${esc(r.name)}</td>
+    <td data-label="Харилцагч">${esc(r.name)}</td>
     <td data-label="Сегмент"><span class="badge ${r.segClass}">${r.segment}</span></td>
     <td class="num" data-label="Сүүлд (хоног)">${r.recencyDays >= 999999 ? '—' : r.recencyDays}</td>
     <td class="num" data-label="Захиалга">${r.frequency}</td>
@@ -4536,6 +4617,7 @@ function getReportCacheKey(){
     document.getElementById('reportAimagFilter').value,
     document.getElementById('reportProductFilter').value,
     document.getElementById('reportStatusFilter').value,
+    document.getElementById('reportTypeFilter').value,
     getReportDataVersion()
   ].join('|');
 }
@@ -4626,7 +4708,8 @@ function buildReportAIContext(){
 }
 function buildReportAIPrompt(ctx){
   const lines = [];
-  lines.push(`Нэхий Трейдийн захиалгын тайлан (хугацаа: ${ctx.period}):`);
+  const tF = document.getElementById('reportTypeFilter').value;
+  lines.push(`Нэхий Трейдийн захиалгын тайлан (хугацаа: ${ctx.period}${tF ? ', харилцагчийн төрөл: ' + CUST_TYPE_LABEL[tF] : ''}):`);
   lines.push(`Борлуулалт: ${money(ctx.revenue)}₮${ctx.previousRevenue!=null ? ' (өмнөх мөчлөг: '+money(ctx.previousRevenue)+'₮)' : ''}`);
   lines.push(`Захиалга: ${ctx.orders}${ctx.previousOrders!=null ? ' (өмнөх: '+ctx.previousOrders+')' : ''}`);
   lines.push(`Дундаж захиалга: ${money(ctx.avgOrder)}₮${ctx.previousAvgOrder!=null ? ' (өмнөх: '+money(ctx.previousAvgOrder)+'₮)' : ''}`);
@@ -4636,7 +4719,7 @@ function buildReportAIPrompt(ctx){
   lines.push('Шилдэг бараа:');
   lines.push(ctx.topProducts.length ? ctx.topProducts.map(p=>`- ${p.name}: ${p.qty} ш`).join('\n') : '(өгөгдөл алга)');
   lines.push('');
-  lines.push('Шилдэг дэлгүүр:');
+  lines.push('Шилдэг харилцагч:');
   lines.push(ctx.topShops.length ? ctx.topShops.map(s=>`- ${s.name}: ${money(s.total)}₮`).join('\n') : '(өгөгдөл алга)');
   lines.push('');
   lines.push('Аймгаар:');
@@ -4865,7 +4948,7 @@ function printReportSummary(){
     <div class="pa-title">НЭГТГЭЛ ТАЙЛАН</div>
     <div class="pa-meta">
       <div class="half">
-        Хугацаа: <b>${esc(periodLabel)}</b><br>
+        Хугацаа: <b>${esc(periodLabel)}</b>${document.getElementById('reportTypeFilter').value ? ` · Төрөл: <b>${esc(CUST_TYPE_LABEL[document.getElementById('reportTypeFilter').value])}</b>` : ''}<br>
         Гаргасан огноо: <b>${esc(new Date().toLocaleString('mn-MN'))}</b>
       </div>
       <div class="half">
@@ -4884,7 +4967,7 @@ function printReportSummary(){
     <div class="pa-sec-title">Шилдэг 5 бараа</div>
     <table><thead><tr><th>№</th><th>Нэр</th><th class="num">Тоо</th></tr></thead><tbody>${topProductsHtml}</tbody></table>
 
-    <div class="pa-sec-title">Шилдэг 5 дэлгүүр</div>
+    <div class="pa-sec-title">Шилдэг 5 харилцагч</div>
     <table><thead><tr><th>№</th><th>Нэр</th><th class="num">Дүн</th></tr></thead><tbody>${topShopsHtml}</tbody></table>
 
     <div class="pa-sec-title">Аймгаар нэгтгэсэн</div>
@@ -4913,10 +4996,170 @@ function printReportSummary(){
   `;
   window.print();
 }
-document.getElementById('printReportBtn').addEventListener('click', printReportSummary);
+document.getElementById('printReportBtn').addEventListener('click', () => {
+  if (reportMode === 'compare') printReportCompare(); else printReportSummary();
+});
 
+/* ---------------- Харьцуулалтын тайлан: Дэлгүүр vs Байгууллага ----------------
+   Одоогийн хугацаа/аймаг/бараа/төлөвийн шүүлтүүрээр хоёр төрлийг зэрэгцүүлнэ.
+   Борлуулалт = хөнгөлөлт хассан төлөх дүн (Нэгдсэн тайлангийн KPI-тай ижил);
+   дундаж захиалга = хөнгөлөлтийн өмнөх дүнгээр (Нэгдсэн тайлантай ижил). */
+function buildCompareData(){
+  const { start, end } = getDateRangeBounds(document.getElementById('reportDateRange').value);
+  const f = getCurrentReportFilters();
+  const out = {};
+  ['shop','org'].forEach(t => {
+    const orders = filterOrdersByRange(start, end, '', f.aimagSel, f.productSel, f.statusSel, t);
+    const active = orders.filter(o => o.status !== 'cancelled');
+    const gross = active.reduce((s2,o)=>s2+Number(o.total||0),0);
+    out[t] = {
+      orders,
+      revenue: active.reduce((s2,o)=>s2+orderAmounts(o).payable,0),
+      count: orders.length,
+      avg: active.length ? gross / active.length : 0,
+      cancelRate: orders.length ? orders.filter(o=>o.status==='cancelled').length / orders.length * 100 : 0,
+      customers: new Set(orders.map(o=>o.shopId)).size,
+      topProducts: computeTopProducts(orders, 5),
+      topCustomers: computeTopShops(orders, 5)
+    };
+  });
+  const totalRev = out.shop.revenue + out.org.revenue;
+  out.shop.share = totalRev ? out.shop.revenue / totalRev * 100 : 0;
+  out.org.share = totalRev ? out.org.revenue / totalRev * 100 : 0;
+  out.total = {
+    revenue: totalRev, count: out.shop.count + out.org.count,
+    customers: out.shop.customers + out.org.customers
+  };
+  return out;
+}
+function compareKpiRows(d){
+  const pct = (v) => v.toFixed(1) + '%';
+  return [
+    ['Борлуулалт (төлөх дүн)', money(Math.round(d.shop.revenue)) + ' ₮', money(Math.round(d.org.revenue)) + ' ₮', money(Math.round(d.total.revenue)) + ' ₮'],
+    ['Борлуулалтын эзлэх хувь', pct(d.shop.share), pct(d.org.share), d.total.revenue ? '100%' : '—'],
+    ['Захиалгын тоо', d.shop.count, d.org.count, d.total.count],
+    ['Дундаж захиалга', money(Math.round(d.shop.avg)) + ' ₮', money(Math.round(d.org.avg)) + ' ₮', ''],
+    ['Цуцлалтын хувь', pct(d.shop.cancelRate), pct(d.org.cancelRate), ''],
+    ['Захиалга өгсөн харилцагч', d.shop.customers, d.org.customers, d.total.customers]
+  ];
+}
+function renderCompareTrend(shopOrders, orgOrders){
+  const all = [...shopOrders, ...orgOrders].filter(o => o.status !== 'cancelled' && o.orderDate);
+  if (!all.length) return '<div class="empty-row" style="padding:30px;text-align:center;color:var(--muted);">Өгөгдөл алга</div>';
+  const dates = all.map(o=>o.orderDate).sort();
+  const byMonth = (parseLocalDate(dates[dates.length-1]) - parseLocalDate(dates[0])) / 86400000 > 62;
+  const keyOf = (d) => byMonth ? d.slice(0,7) : d;
+  const g = { shop:{}, org:{} };
+  [['shop', shopOrders], ['org', orgOrders]].forEach(([t, arr]) => arr.forEach(o => {
+    if (o.status === 'cancelled' || !o.orderDate) return;
+    const k = keyOf(o.orderDate);
+    g[t][k] = (g[t][k]||0) + orderAmounts(o).payable;
+  }));
+  const keys = [...new Set(all.map(o=>keyOf(o.orderDate)))].sort();
+  const max = Math.max(1, ...keys.map(k => Math.max(g.shop[k]||0, g.org[k]||0)));
+  const bar = (t, k) => { const v = g[t][k]||0; return `<div class="rc-bar cmp-c-${t}" style="height:${v ? Math.max(2, Math.round(v/max*100)) : 0}%;"></div>`; };
+  return `<div class="rc-chart">${keys.map(k => `<div class="rc-bar-wrap" title="${esc(k)} — Дэлгүүр: ${money(g.shop[k]||0)} ₮, Байгууллага: ${money(g.org[k]||0)} ₮">
+      <div class="rc-bar-track pair">${bar('shop', k)}${bar('org', k)}</div>
+      <div class="rc-label">${esc(byMonth ? k : k.slice(5))}</div></div>`).join('')}</div>`;
+}
+function renderReportCompare(){
+  const host = document.getElementById('reportCompare');
+  const d = buildCompareData();
+  const rows = compareKpiRows(d).map(r => `<tr><td>${esc(r[0])}</td><td class="num">${esc(r[1])}</td><td class="num">${esc(r[2])}</td><td class="num" style="color:var(--muted);">${esc(r[3])}</td></tr>`).join('');
+  const shareBar = d.total.revenue
+    ? `<div class="cmp-share"><div class="cmp-c-shop" style="width:${d.shop.share}%;">${d.shop.share >= 8 ? d.shop.share.toFixed(0) + '%' : ''}</div><div class="cmp-c-org" style="width:${d.org.share}%;">${d.org.share >= 8 ? d.org.share.toFixed(0) + '%' : ''}</div></div>`
+    : '';
+  host.innerHTML = `
+    <div class="cmp-legend"><span><i class="cmp-c-shop"></i>Дэлгүүр</span><span><i class="cmp-c-org"></i>Байгууллага</span></div>
+    ${shareBar}
+    <div style="overflow-x:auto;">
+      <table class="cmp-table">
+        <thead><tr><th>Үзүүлэлт</th><th class="num">Дэлгүүр</th><th class="num">Байгууллага</th><th class="num">Нийт</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <h3 class="cmp-h3">Борлуулалтын тренд (төлөх дүн)</h3>
+    ${renderCompareTrend(d.shop.orders, d.org.orders)}
+    <div class="report-2col" style="margin-top:18px;">
+      <div><h3 class="cmp-h3" style="margin-top:0;">Шилдэг 5 бараа — Дэлгүүр</h3><div id="cmpTopProdShop"></div></div>
+      <div><h3 class="cmp-h3" style="margin-top:0;">Шилдэг 5 бараа — Байгууллага</h3><div id="cmpTopProdOrg"></div></div>
+    </div>
+    <div class="report-2col" style="margin-top:6px;">
+      <div><h3 class="cmp-h3">Шилдэг 5 дэлгүүр</h3><div id="cmpTopCustShop"></div></div>
+      <div><h3 class="cmp-h3">Шилдэг 5 байгууллага</h3><div id="cmpTopCustOrg"></div></div>
+    </div>`;
+  renderTopListInto('cmpTopProdShop', d.shop.topProducts, v => v + ' ш');
+  renderTopListInto('cmpTopProdOrg', d.org.topProducts, v => v + ' ш');
+  renderTopListInto('cmpTopCustShop', d.shop.topCustomers, v => money(v) + ' ₮');
+  renderTopListInto('cmpTopCustOrg', d.org.topCustomers, v => money(v) + ' ₮');
+}
+function printReportCompare(){
+  const d = buildCompareData();
+  const periodLabel = document.getElementById('reportDateRange').selectedOptions[0].textContent;
+  const kpiRows = compareKpiRows(d).map(r => `<tr><td>${esc(r[0])}</td><td class="num">${esc(r[1])}</td><td class="num">${esc(r[2])}</td><td class="num">${esc(r[3])}</td></tr>`).join('');
+  const listTable = (entries, unit) => entries.length
+    ? entries.map(([n,v],i) => `<tr><td>${i+1}</td><td>${esc(n)}</td><td class="num">${esc(unit(v))}</td></tr>`).join('')
+    : '<tr><td colspan="3">Өгөгдөл алга</td></tr>';
+  const two = (title1, e1, title2, e2, unit, col) => `
+    <div style="display:flex;gap:14px;">
+      <div style="flex:1;"><div class="pa-sec-title">${title1}</div><table><thead><tr><th>№</th><th>Нэр</th><th class="num">${col}</th></tr></thead><tbody>${listTable(e1, unit)}</tbody></table></div>
+      <div style="flex:1;"><div class="pa-sec-title">${title2}</div><table><thead><tr><th>№</th><th>Нэр</th><th class="num">${col}</th></tr></thead><tbody>${listTable(e2, unit)}</tbody></table></div>
+    </div>`;
+  document.getElementById('printArea').innerHTML = `
+    <div class="pa-head">
+      <div class="pa-logo"><span class="d">D</span><span class="n">N</span></div>
+      <div class="pa-brandtext">
+        <div class="b1"><span class="q">"НЭХИЙ ТРЕЙД"</span> <span class="co">ХХК</span></div>
+        <div class="b2">МОНГОЛ АРЬС ШИР</div>
+      </div>
+    </div>
+    <div class="pa-title">ХАРЬЦУУЛСАН ТАЙЛАН</div>
+    <div class="pa-meta">
+      <div class="half">
+        Хугацаа: <b>${esc(periodLabel)}</b><br>
+        Харьцуулалт: <b>Дэлгүүр / Байгууллага</b>
+      </div>
+      <div class="half">
+        Гаргасан ажилтан: <b>${esc(REPORT_ISSUER_NAME)}</b><br>
+        Гаргасан огноо: <b>${esc(new Date().toLocaleString('mn-MN'))}</b>
+      </div>
+    </div>
+    <div class="pa-sec-title">Гол үзүүлэлт</div>
+    <table><thead><tr><th>Үзүүлэлт</th><th class="num">Дэлгүүр</th><th class="num">Байгууллага</th><th class="num">Нийт</th></tr></thead><tbody>${kpiRows}</tbody></table>
+    ${two('Шилдэг 5 бараа — Дэлгүүр', d.shop.topProducts, 'Шилдэг 5 бараа — Байгууллага', d.org.topProducts, v => v + ' ш', 'Тоо')}
+    ${two('Шилдэг 5 дэлгүүр', d.shop.topCustomers, 'Шилдэг 5 байгууллага', d.org.topCustomers, v => money(v) + '₮', 'Дүн')}
+    <div class="pa-sign-title">Баталгаажуулалт</div>
+    <div class="pa-sign">
+      <div class="half">
+        <span class="role">Гаргасан</span>
+        Нэр: <b>${esc(REPORT_ISSUER_NAME)}</b><br>
+        Гарын үсэг: <span class="fill">&nbsp;</span><br>
+        Огноо: <span class="fill">&nbsp;</span>
+      </div>
+      <div class="half">
+        <span class="role">Баталгаажуулсан</span>
+        Нэр: <span class="fill">&nbsp;</span><br>
+        Гарын үсэг: <span class="fill">&nbsp;</span><br>
+        Огноо: <span class="fill">&nbsp;</span>
+      </div>
+      <div class="pa-seal"><div><div class="t1">ТАМГА</div><div class="t2">байрлуулах</div></div></div>
+    </div>
+    <div class="pa-foot">Нэхий Трейд ХХК · Хэвлэсэн: ${esc(new Date().toLocaleString('mn-MN'))}</div>
+  `;
+  window.print();
+}
+
+let reportMode = 'unified';   // 'unified' | 'compare'
+wireSeg('reportModeSeg', (v) => { reportMode = v; clearAIInsight(); renderReports(); });
 function renderReports(){
   populateReportFilterOptions();
+  const cmp = reportMode === 'compare';
+  document.getElementById('reportUnified').style.display = cmp ? 'none' : '';
+  document.getElementById('reportCompare').style.display = cmp ? '' : 'none';
+  document.getElementById('reportTypeFilter').style.display = cmp ? 'none' : '';
+  document.getElementById('reportShopFilter').style.display = cmp ? 'none' : '';
+  document.getElementById('exportCsvBtn').style.display = cmp ? 'none' : '';
+  if (cmp) { renderReportCompare(); return; }
   const orders = getReportFilteredOrders();
 
   const activeOrders = orders.filter(o=>o.status!=='cancelled');
@@ -4955,13 +5198,13 @@ function renderReports(){
     });
   }
 
-  const map = computeAimagBreakdown(orders);
+  const map = computeAimagBreakdown(orders, getCurrentReportFilters().typeSel);
   const body = document.getElementById('reportsBody');
   const keys = Object.keys(map).sort();
   body.innerHTML = keys.length ? keys.map(k => `
     <tr>
       <td data-label="Аймаг">${esc(k)}</td>
-      <td class="num" data-label="Дэлгүүр">${map[k].shops.size}</td>
+      <td class="num" data-label="Харилцагч">${map[k].shops.size}</td>
       <td class="num" data-label="Захиалга">${map[k].orders}</td>
       <td class="num" data-label="Нийт дүн (₮)">${money(map[k].total)}</td>
     </tr>`).join('') : `<tr class="empty-row"><td colspan="4">Өгөгдөл алга</td></tr>`;
@@ -4976,7 +5219,7 @@ function renderReports(){
   if (lastAIInsightText && lastAIInsightKey !== getReportCacheKey()) clearAIInsight();
   restoreAIInsightFromCache();
 }
-['reportDateRange','reportShopFilter','reportAimagFilter','reportProductFilter','reportStatusFilter'].forEach(id => {
+['reportDateRange','reportTypeFilter','reportShopFilter','reportAimagFilter','reportProductFilter','reportStatusFilter'].forEach(id => {
   document.getElementById(id).addEventListener('change', () => {
     // Шүүлтүүр өөрчлөгдвөл хуучин AI дүгнэлт шинэ тоотой зөрчилдөх тул хүчингүй болгоно.
     // Одоо getReportCacheKey() бүх 5 filter-ийг багтаадаг тул localStorage кэш өөрөө ч
@@ -4988,16 +5231,28 @@ function renderReports(){
   });
 });
 
+// Захиалгын маягтын "Дэлгүүр / Байгууллага" сонголт — жагсаалтад зөвхөн тухайн төрөл.
+function setOrderCustType(t){
+  t = t === 'org' ? 'org' : 'shop';
+  document.getElementById('orderCustType').value = t;
+  setSeg('orderCustSeg', t);
+  document.getElementById('orderShopLabel').textContent = CUST_TYPE_LABEL[t] + ' *';
+}
+wireSeg('orderCustSeg', (v) => { setOrderCustType(v); fillSelectOptions(); scheduleOrderDraftSave(); });
 function fillSelectOptions(extraShopId){
   const shopSel = document.getElementById('orderShop');
   const curShop = shopSel.value;
-  let shopsToShow = data.shops.filter(s=>!s.archived);
+  const ctype = document.getElementById('orderCustType').value === 'org' ? 'org' : 'shop';
+  let shopsToShow = data.shops.filter(s=>!s.archived && custType(s) === ctype);
   if (extraShopId && !shopsToShow.some(s=>s.id===extraShopId)) {
     const archivedShop = data.shops.find(s=>s.id===extraShopId);
-    if (archivedShop) shopsToShow = [...shopsToShow, archivedShop];
+    if (archivedShop && custType(archivedShop) === ctype) shopsToShow = [...shopsToShow, archivedShop];
   }
-  shopSel.innerHTML = shopsToShow.map(s => `<option value="${esc(s.id)}">${esc(s.name)}${s.aimag?' — '+esc(s.aimag):''}${s.archived?' (архивлагдсан)':''}</option>`).join('') || '<option value="">Дэлгүүр байхгүй</option>';
-  if (curShop) shopSel.value = curShop;
+  shopSel.innerHTML = shopsToShow.map(s => `<option value="${esc(s.id)}">${esc(s.name)}${s.aimag?' — '+esc(s.aimag):''}${s.archived?' (архивлагдсан)':''}</option>`).join('') || `<option value="">${ctype === 'org' ? 'Байгууллага' : 'Дэлгүүр'} бүртгэгдээгүй</option>`;
+  // Өмнөх сонголт энэ жагсаалтад байвал хадгална, үгүй бол (жиш: төрөл солигдсон) эхнийхийг
+  // сонгоно — байхгүй утга оноовол select хоосон (-1) болж "сонгоно уу" алдаа гардаг.
+  if (curShop && [...shopSel.options].some(o => o.value === curShop)) shopSel.value = curShop;
+  else if (shopSel.options.length) shopSel.selectedIndex = 0;
 }
 
 function refreshProductDatalists(){
@@ -5115,7 +5370,11 @@ function openModal(id){
   const box = ov.querySelector('.modal');
   setTimeout(() => {
     if (!ov.classList.contains('show') || !box) return;
-    const first = POINTER_FINE.matches ? focusablesIn(box).find(x => !x.classList.contains('modal-close') && x.closest('.modal-body')) : null;
+    // Хэрэглэгч энэ хооронд цонхон доторх талбарт аль хэдийн орсон бол фокусыг булаахгүй
+    // (удаан утсан дээр эхний үсэг өөр талбар руу орох/алга болохоос сэргийлнэ).
+    const ae = document.activeElement;
+    if (ae && ae !== box && box.contains(ae)) return;
+    const first = POINTER_FINE.matches ? focusablesIn(box).find(x => !x.classList.contains('modal-close') && x.closest('.modal-body') && !x.closest('.seg')) : null;
     (first || box).focus({ preventScroll: true });
   }, 30);
 }
@@ -5265,6 +5524,8 @@ function offerOrderDraftRestore(key){
     return;
   }
   if (d.shopId) {
+    const dShop = data.shops.find(x=>x.id===d.shopId);
+    if (dShop) setOrderCustType(custType(dShop));
     fillSelectOptions(d.shopId);
     if ([...document.getElementById('orderShop').options].some(o => o.value === d.shopId)) document.getElementById('orderShop').value = d.shopId;
   }
@@ -5282,17 +5543,36 @@ document.getElementById('orderModal').addEventListener('input', scheduleOrderDra
 document.getElementById('orderModal').addEventListener('change', scheduleOrderDraftSave);
 
 /* ---------------- Shops CRUD ---------------- */
+// Маягтын талбаруудыг төрлөөр харуулна/нуух, шошгыг солино. Нуусан талбарын
+// утга хадгалахад орохгүй (saveShopBtn нь төрлөөр нь шүүнэ).
+function applyShopFormType(t){
+  t = t === 'org' ? 'org' : 'shop';
+  document.getElementById('shopType').value = t;
+  setSeg('shopTypeSeg', t);
+  document.querySelectorAll('#shopModal [data-only]').forEach(el => { el.style.display = el.dataset.only === t ? '' : 'none'; });
+  const org = t === 'org';
+  document.getElementById('shopNameLabel').textContent = org ? 'Байгууллагын нэр *' : 'Дэлгүүрийн нэр *';
+  document.getElementById('shopAimagLabel').textContent = org ? 'Аймаг/Нийслэл' : 'Аймаг/Нийслэл *';
+  document.getElementById('shopPhone1Label').textContent = org ? 'Утас' : 'Утас 1';
+  document.getElementById('shopRegisterLabel').textContent = org ? 'Регистрийн № *' : 'Регистрийн №';
+  document.getElementById('shopRegister').placeholder = org ? 'жиш: 5432109' : '(заавал биш — зарлагын баримтад хэвлэгдэнэ)';
+  document.getElementById('shopAddressLabel').textContent = org ? 'Байгууллагын хаяг' : 'Байршил хаяг';
+  const editing = !!document.getElementById('shopId').value;
+  document.getElementById('shopModalTitle').textContent = (org ? 'Байгууллага' : 'Дэлгүүр') + (editing ? ' засах' : ' нэмэх');
+}
+wireSeg('shopTypeSeg', (v) => { applyShopFormType(v); clearFormErr('shopModal'); });
+const SHOP_FORM_IDS = ['shopId','shopName','shopAimag','shopSum','shopContact','shopPosition','shopPhone1','shopPhone2','shopRegister','shopEmail','shopFacebook','shopAddress','shopNotes'];
 document.getElementById('addShopBtn').addEventListener('click', () => {
-  document.getElementById('shopModalTitle').textContent = 'Дэлгүүр нэмэх';
-  ['shopId','shopName','shopAimag','shopSum','shopContact','shopPhone1','shopPhone2','shopRegister','shopFacebook','shopAddress','shopNotes'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('shopCategory').value = 'domestic';
+  SHOP_FORM_IDS.forEach(id => document.getElementById(id).value = '');
+  applyShopFormType(shopTypeTab === 'org' ? 'org' : 'shop');
   openModal('shopModal');
 });
 let shopViewCurrentId = null;
 function viewShop(id){
   const s = data.shops.find(x=>x.id===id); if (!s) return;
   shopViewCurrentId = id;
-  document.getElementById('shopViewTitle').textContent = 'Дэлгүүр — ' + s.name;
+  const isOrg = custType(s) === 'org';
+  document.getElementById('shopViewTitle').textContent = (isOrg ? 'Байгууллага — ' : 'Дэлгүүр — ') + s.name;
   const shopOrders = data.orders.filter(o => o.shopId === id && !o.archived);
   const activeOrders = shopOrders.filter(o => o.status !== 'cancelled');
   const totalRevenue = activeOrders.reduce((sum,o)=>sum+Number(o.total||0),0);
@@ -5300,13 +5580,29 @@ function viewShop(id){
   const lastOrder = [...shopOrders].sort((a,b)=>(b.orderDate||'').localeCompare(a.orderDate||''))[0];
   const phones = [s.phone1, s.phone2].filter(Boolean).join(' / ') || '—';
   const fb = isSafeHttpsUrl(s.facebook) ? `<a href="${esc(s.facebook)}" target="_blank" rel="noopener" style="color:var(--saddle);font-weight:600;">FB ↗</a>` : '—';
-  document.getElementById('shopViewBody').innerHTML = `
+  document.getElementById('shopViewBody').innerHTML = isOrg ? `
     <div class="field-row">
-      <div><div class="ov-label">Аймаг</div><div class="ov-val">${esc(s.aimag||'—')}</div></div>
+      <div><div class="ov-label">Төрөл</div><div class="ov-val"><span class="badge ctype-org">Байгууллага</span></div></div>
+      <div><div class="ov-label">Регистрийн №</div><div class="ov-val">${esc(s.register||'—')}</div></div>
+    </div>
+    <div class="field-row">
+      <div><div class="ov-label">Холбоо барих хүн</div><div class="ov-val">${esc(s.contact||'—')}</div></div>
+      <div><div class="ov-label">Албан тушаал</div><div class="ov-val">${esc(s.position||'—')}</div></div>
+    </div>
+    <div class="field-row">
+      <div><div class="ov-label">Утас</div><div class="ov-val">${esc(s.phone1||'—')}</div></div>
+      <div><div class="ov-label">Имэйл</div><div class="ov-val">${esc(s.email||'—')}</div></div>
+    </div>
+    <div class="field-row">
+      <div><div class="ov-label">Аймаг/Нийслэл</div><div class="ov-val">${esc(s.aimag||'—')}</div></div>
+      <div><div class="ov-label">Байгууллагын хаяг</div><div class="ov-val">${esc(s.address||'—')}</div></div>
+    </div>` : `
+    <div class="field-row">
+      <div><div class="ov-label">Аймаг/Нийслэл</div><div class="ov-val">${esc(s.aimag||'—')}</div></div>
       <div><div class="ov-label">Сум</div><div class="ov-val">${esc(s.sum||'—')}</div></div>
     </div>
     <div class="field-row">
-      <div><div class="ov-label">Ангилал</div><div class="ov-val">${SHOP_CATEGORY_LABEL[s.category] || SHOP_CATEGORY_LABEL.domestic}</div></div>
+      <div><div class="ov-label">Төрөл</div><div class="ov-val"><span class="badge ctype-shop">Дэлгүүр</span></div></div>
       <div><div class="ov-label">Холбоо барих</div><div class="ov-val">${esc(s.contact||'—')}</div></div>
     </div>
     <div class="field-row">
@@ -5316,14 +5612,15 @@ function viewShop(id){
     <div class="field-row">
       <div><div class="ov-label">Facebook</div><div class="ov-val">${fb}</div></div>
       <div><div class="ov-label">Байршил хаяг</div><div class="ov-val">${esc(s.address||'—')}</div></div>
-    </div>
+    </div>`;
+  document.getElementById('shopViewBody').innerHTML += `
     <div class="report-kpis" style="padding:4px 0 0;grid-template-columns:repeat(3,1fr);">
       <div class="report-kpi"><div class="rk-label">Нийт захиалга</div><div class="rk-val" style="font-size:18px;">${shopOrders.length}</div></div>
       <div class="report-kpi"><div class="rk-label">Дундаж дүн</div><div class="rk-val" style="font-size:18px;">${money(Math.round(avgOrder))} ₮</div></div>
       <div class="report-kpi"><div class="rk-label">Сүүлийн идэвх</div><div class="rk-val" style="font-size:18px;">${lastOrder ? esc(lastOrder.orderDate||'—') : '—'}</div></div>
     </div>
     ${s.notes ? `<div class="ov-label" style="margin-top:14px;">Тэмдэглэл</div><div class="ov-val">${esc(s.notes)}</div>` : ''}
-    ${s.archived ? `<div style="color:var(--brick);font-size:12.5px;">⚠ Энэ дэлгүүр архивлагдсан байна</div>` : ''}
+    ${s.archived ? `<div style="color:var(--brick);font-size:12.5px;">⚠ Энэ харилцагч архивлагдсан байна</div>` : ''}
   `;
   openModal('shopViewModal');
 }
@@ -5334,46 +5631,55 @@ document.getElementById('shopViewEditBtn').addEventListener('click', () => {
 });
 function editShop(id){
   const s = data.shops.find(x=>x.id===id); if (!s) return;
-  document.getElementById('shopModalTitle').textContent = 'Дэлгүүр засах';
   document.getElementById('shopId').value = s.id;
   document.getElementById('shopName').value = s.name||'';
   document.getElementById('shopAimag').value = s.aimag||'';
   document.getElementById('shopSum').value = s.sum||'';
-  document.getElementById('shopCategory').value = s.category||'domestic';
   document.getElementById('shopContact').value = s.contact||'';
+  document.getElementById('shopPosition').value = s.position||'';
+  document.getElementById('shopEmail').value = s.email||'';
   document.getElementById('shopPhone1').value = s.phone1||'';
   document.getElementById('shopPhone2').value = s.phone2||'';
   document.getElementById('shopRegister').value = s.register||'';
   document.getElementById('shopFacebook').value = s.facebook||'';
   document.getElementById('shopAddress').value = s.address||'';
   document.getElementById('shopNotes').value = s.notes||'';
+  applyShopFormType(custType(s));
   openModal('shopModal');
 }
 function deleteShop(id){
-  if (!confirm('Энэ дэлгүүрийг архивлах уу? (Идэвхтэй жагсаалтаас нуугдана, дараа нь сэргээж болно)')) return;
+  if (!confirm('Энэ харилцагчийг архивлах уу? (Идэвхтэй жагсаалтаас нуугдана, дараа нь сэргээж болно)')) return;
   archiveRecord(data.shops, id);
   queueSave(); render();
-  toast('Дэлгүүр архивлагдлаа');
+  toast('Харилцагч архивлагдлаа');
 }
 function restoreShop(id){
   restoreRecord(data.shops, id);
   queueSave(); render();
-  toast('Дэлгүүр сэргээгдлээ', 'ok');
+  toast('Харилцагч сэргээгдлээ', 'ok');
 }
 function hardDeleteShop(id){
-  if (!confirm('Энэ дэлгүүрийг бүрмөсөн устгах уу? Энэ үйлдлийг буцаах боломжгүй!')) return;
+  if (!confirm('Энэ харилцагчийг бүрмөсөн устгах уу? Энэ үйлдлийг буцаах боломжгүй!')) return;
   hardDeleteRecord('shops', id);
   queueSave(); render();
-  toast('Дэлгүүр бүрмөсөн устгагдлаа');
+  toast('Харилцагч бүрмөсөн устгагдлаа');
 }
 document.getElementById('saveShopBtn').addEventListener('click', () => {
-  const name = document.getElementById('shopName').value.trim();
-  const aimag = document.getElementById('shopAimag').value.trim();
-  if (!name || !aimag) { formErr('Дэлгүүрийн нэр болон аймгийг бөглөнө үү.'); return; }
-  const facebook = document.getElementById('shopFacebook').value.trim();
+  const type = document.getElementById('shopType').value === 'org' ? 'org' : 'shop';
+  const isOrg = type === 'org';
+  const val = (id) => document.getElementById(id).value.trim();
+  const name = val('shopName');
+  const aimag = val('shopAimag');
+  const register = val('shopRegister');
+  if (isOrg) {
+    if (!name || !register) { formErr('Байгууллагын нэр болон регистрийн дугаарыг бөглөнө үү.'); return; }
+  } else if (!name || !aimag) { formErr('Дэлгүүрийн нэр болон аймаг/нийслэлийг бөглөнө үү.'); return; }
+  const facebook = isOrg ? '' : val('shopFacebook');
   if (facebook && !isSafeHttpsUrl(facebook)) {
     formErr('Facebook холбоос зөвхөн https:// -ээр эхэлсэн байх ёстой.'); return;
   }
+  const email = isOrg ? val('shopEmail') : '';
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { formErr('Имэйл хаяг буруу байна (жиш: name@company.mn).'); return; }
   const id = document.getElementById('shopId').value;
   // Хуучин бичлэгийн дээр давхарлаж бичнэ — маягтад байхгүй талбар (archived г.м.)
   // хэвээр үлдэнэ. Өмнө нь архивласан дэлгүүрийг засахад архиваас чимээгүй гардаг байв.
@@ -5381,23 +5687,26 @@ document.getElementById('saveShopBtn').addEventListener('click', () => {
   const obj = {
     ...(prevShop || {}),
     id: id || uid(),
-    name, aimag,
-    sum: document.getElementById('shopSum').value.trim(),
-    category: document.getElementById('shopCategory').value || 'domestic',
-    contact: document.getElementById('shopContact').value.trim(),
-    phone1: document.getElementById('shopPhone1').value.trim(),
-    phone2: document.getElementById('shopPhone2').value.trim(),
-    register: document.getElementById('shopRegister').value.trim(),
+    type, name, aimag,
+    // Тухайн төрөлд хамаарахгүй (нуугдсан) талбар хоосон хадгалагдана.
+    sum: isOrg ? '' : val('shopSum'),
+    contact: val('shopContact'),
+    position: isOrg ? val('shopPosition') : '',
+    phone1: val('shopPhone1'),
+    phone2: isOrg ? '' : val('shopPhone2'),
+    register,
+    email,
     facebook,
     address: document.getElementById('shopAddress').value.trim(),
     notes: document.getElementById('shopNotes').value.trim(),
     createdAt: id ? (data.shops.find(x=>x.id===id)||{}).createdAt||Date.now() : Date.now(),
     updatedAt: Date.now()
   };
+  delete obj.category;      // "Дотоодын/Гадны" ангилал хасагдсан
   if (id) { data.shops = data.shops.map(x => x.id===id ? obj : x); }
   else { data.shops.push(obj); }
   queueSave(); render(); closeModal('shopModal');
-  toast('Дэлгүүр хадгалагдлаа', 'ok');
+  toast((isOrg ? 'Байгууллага' : 'Дэлгүүр') + ' хадгалагдлаа', 'ok');
 });
 
 /* ---------------- Products CRUD ---------------- */
@@ -5666,46 +5975,50 @@ document.getElementById('confirmProductImportBtn').addEventListener('click', () 
 /* ---------------- Shops Excel import ---------------- */
 let shopImportRows = [];
 const SHOP_IMPORT_HEADERS = {
-  name: 'Дэлгүүрийн нэр',
-  aimag: 'Аймаг',
+  type: 'Төрөл',
+  name: 'Нэр',
+  aimag: 'Аймаг/Нийслэл',
   sum: 'Сум',
-  category: 'Ангилал',
   contact: 'Холбоо барих хүн',
+  position: 'Албан тушаал',
   phone1: 'Утас 1',
   phone2: 'Утас 2',
   register: 'Регистрийн №',
+  email: 'Имэйл',
   facebook: 'Facebook',
-  address: 'Байршил хаяг',
+  address: 'Хаяг',
   notes: 'Тэмдэглэл'
 };
 const SHOP_IMPORT_ALIASES = {
-  name: ['Дэлгүүрийн нэр'],
-  aimag: ['Аймаг'],
+  type: ['Төрөл'],
+  name: ['Нэр', 'Дэлгүүрийн нэр', 'Байгууллагын нэр', 'Харилцагчийн нэр'],
+  aimag: ['Аймаг/Нийслэл', 'Аймаг', 'Нийслэл'],
   sum: ['Сум'],
-  category: ['Ангилал'],
   contact: ['Холбоо барих хүн', 'Холбоо барих'],
+  position: ['Албан тушаал'],
+  email: ['Имэйл', 'И-мэйл', 'Email', 'E-mail'],
   phone1: ['Утас 1', 'Утас1', 'Утас'],
   phone2: ['Утас 2', 'Утас2'],
   register: ['Регистрийн №', 'Регистрийн дугаар', 'Регистр', 'РД'],
   facebook: ['Facebook', 'Facebook хуудас', 'FB'],
-  address: ['Байршил хаяг', 'Хаяг', 'Байршил'],
+  address: ['Хаяг', 'Байршил хаяг', 'Байгууллагын хаяг', 'Байршил'],
   notes: ['Тэмдэглэл']
 };
-function parseShopCategoryValue(v){
-  const s = String(v||'').trim().toLowerCase();
-  if (s.includes('гадн')) return 'foreign';
-  return 'domestic';
+// "Байгууллага" (эсвэл "байгууллагa", "Байгуулга" г.м.) → org, бусад/хоосон → дэлгүүр.
+function parseCustTypeValue(v){
+  return /байгуул/i.test(String(v||'')) ? 'org' : 'shop';
 }
 document.getElementById('downloadShopImportTemplateBtn').addEventListener('click', () => {
   if (!ensureXlsxAvailable()) return;
   const headers = Object.values(SHOP_IMPORT_HEADERS);
-  const sampleRow = ['Ашид гутлын дэлгүүр', 'Дархан-Уул', 'Дархан', 'Дотоодын дэлгүүр', 'Бат-Эрдэнэ', '99001122', '', '', '', 'Төв зах, 3-р байр', ''];
-  const rows = [headers, sampleRow];
+  const sampleRow = ['Дэлгүүр', 'Ашид гутлын дэлгүүр', 'Дархан-Уул', 'Дархан', 'Бат-Эрдэнэ', '', '99001122', '', '', '', '', 'Төв зах, 3-р байр', ''];
+  const sampleRow2 = ['Байгууллага', 'Эрдэнэт үйлдвэр ХХК', 'Орхон', '', 'Д.Сараа', 'Худалдан авалтын менежер', '70350000', '', '2045478', 'info@company.mn', '', 'Баян-Өндөр сум, ...', ''];
+  const rows = [headers, sampleRow, sampleRow2];
   const ws = XLSX.utils.aoa_to_sheet(rows);
   autoSizeColumns(ws, rows);
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'Дэлгүүр');
-  XLSX.writeFile(wb, 'delguur_zagvar.xlsx');
+  XLSX.utils.book_append_sheet(wb, ws, 'Харилцагч');
+  XLSX.writeFile(wb, 'hariltsagch_zagvar.xlsx');
 });
 document.getElementById('importShopsBtn').addEventListener('click', () => {
   shopImportRows = [];
@@ -5753,10 +6066,12 @@ function parseShopImportRows(raw){
     const name = getFieldFromRow(r, SHOP_IMPORT_ALIASES.name);
     const aimag = getFieldFromRow(r, SHOP_IMPORT_ALIASES.aimag);
     const sum = getFieldFromRow(r, SHOP_IMPORT_ALIASES.sum);
-    const categoryRaw = getFieldFromRow(r, SHOP_IMPORT_ALIASES.category);
-    const category = parseShopCategoryValue(categoryRaw);
-    const categoryGiven = !!categoryRaw;
+    const typeRaw = getFieldFromRow(r, SHOP_IMPORT_ALIASES.type);
+    const type = parseCustTypeValue(typeRaw);
+    const typeGiven = !!typeRaw;
     const contact = getFieldFromRow(r, SHOP_IMPORT_ALIASES.contact);
+    const position = getFieldFromRow(r, SHOP_IMPORT_ALIASES.position);
+    const email = getFieldFromRow(r, SHOP_IMPORT_ALIASES.email);
     const phone1 = getFieldFromRow(r, SHOP_IMPORT_ALIASES.phone1);
     const phone2 = getFieldFromRow(r, SHOP_IMPORT_ALIASES.phone2);
     const register = getFieldFromRow(r, SHOP_IMPORT_ALIASES.register);
@@ -5768,17 +6083,19 @@ function parseShopImportRows(raw){
     // Гар маягтаар дэлгүүр нэмэхэд "Аймаг *" заавал талбар (saveShopBtn-ийн
     // шалгалт). Import энэ дүрмийг тойрч гарах ёсгүй тул нэртэй ч аймаггүй
     // мөрийг "aimagMissing" гэж тэмдэглэж, default-аар un-checked үлдээнэ.
-    const aimagMissing = !isEmpty && !aimag;
+    // Байгууллагад аймаг заавал биш, харин регистр заавал.
+    const aimagMissing = !isEmpty && type === 'shop' && !aimag;
+    const registerMissing = !isEmpty && type === 'org' && !register;
     const nameKey = name ? shopMatchKey(name, aimag) : '';
     const isDuplicateInFile = !isEmpty && !!nameKey && !!seenInBatch[nameKey];
     if (!isEmpty && nameKey) seenInBatch[nameKey] = (seenInBatch[nameKey]||0) + 1;
     const existing = name ? byName[nameKey] : null;
     return {
-      name, aimag, sum, category, categoryGiven, contact, phone1, phone2, register, facebook, address, notes,
-      isEmpty, isDuplicateInFile, aimagMissing,
+      type, typeGiven, name, aimag, sum, contact, position, email, phone1, phone2, register, facebook, address, notes,
+      isEmpty, isDuplicateInFile, aimagMissing, registerMissing,
       existingId: existing ? existing.id : null,
       existingLabel: existing ? `${existing.aimag||'—'} · ${existing.contact||'—'}` : '',
-      checked: !isEmpty && !isDuplicateInFile && !aimagMissing
+      checked: !isEmpty && !isDuplicateInFile && !aimagMissing && !registerMissing
     };
   });
   renderShopImportPreview();
@@ -5788,7 +6105,7 @@ function renderShopImportPreview(){
   const rows = shopImportRows;
   // "Шинэ"/"Шинэчлэгдэнэ" тоо зөвхөн бодитоор импортлогдох боломжтой мөрүүдийг
   // тоолно — Аймаг алга/Файлд давхардсан мөрүүд "Алгасах"-д орно.
-  const importable = rows.filter(r=>!r.isEmpty && !r.aimagMissing && !r.isDuplicateInFile);
+  const importable = rows.filter(r=>!r.isEmpty && !r.aimagMissing && !r.registerMissing && !r.isDuplicateInFile);
   const newCount = importable.filter(r=>!r.existingId).length;
   const dupCount = importable.filter(r=>r.existingId).length;
   const skipCount = rows.length - newCount - dupCount;
@@ -5798,9 +6115,11 @@ function renderShopImportPreview(){
   body.innerHTML = rows.map((r, idx) => {
     const badge = r.isEmpty ? '<span style="color:var(--muted);">хоосон</span>'
       : (r.aimagMissing ? '<span class="badge cancelled">Аймаг алга</span>'
+      : r.registerMissing ? '<span class="badge cancelled">Регистр алга</span>'
       : (r.isDuplicateInFile ? '<span class="badge cancelled">Файлд давхардсан</span>'
       : (r.existingId ? '<span class="badge confirmed">Шинэчлэгдэнэ</span>' : '<span class="badge new">Шинэ</span>')));
-    const sub = r.aimagMissing ? `<div style="font-size:11px;color:var(--brick);">Аймаг хоосон — гар маягтаар нэмэхэд заавал талбар тул шалгана уу</div>`
+    const sub = r.aimagMissing ? `<div style="font-size:11px;color:var(--brick);">Аймаг хоосон — дэлгүүрт заавал талбар тул шалгана уу</div>`
+      : r.registerMissing ? `<div style="font-size:11px;color:var(--brick);">Регистрийн № хоосон — байгууллагад заавал талбар</div>`
       : (r.existingId ? `<div style="font-size:11px;color:var(--muted);">хуучин: ${esc(r.existingLabel)}</div>` : (r.isDuplicateInFile ? `<div style="font-size:11px;color:var(--brick);">Энэ нэр (ижил аймагтай) файл дотроо дахин давтагдсан</div>` : ''));
     const aimagCell = r.aimagMissing ? `<span style="color:var(--brick);">хоосон</span>` : esc(r.aimag||'—');
     const phones = [r.phone1, r.phone2].filter(Boolean).join(' / ') || '—';
@@ -5809,7 +6128,7 @@ function renderShopImportPreview(){
       <td>${badge}</td>
       <td>${esc(r.name||'—')}${sub}</td>
       <td>${aimagCell}</td>
-      <td>${SHOP_CATEGORY_LABEL[r.category]}</td>
+      <td>${CUST_TYPE_LABEL[r.type]}</td>
       <td>${esc(phones)}</td>
     </tr>`;
   }).join('');
@@ -5823,7 +6142,7 @@ document.getElementById('confirmShopImportBtn').addEventListener('click', () => 
   // r.checked-ээс гадна аймаг заавал талбар (гар маягттай адил дүрэм) болон
   // файл дотор давхардсан мөрийг энд ч дахин шалгаж, хэрэглэгч чекбоксыг гараар
   // идэвхжүүлсэн ч заавал талбаргүй/давхардсан бичлэг үүсэхээс сэргийлнэ.
-  const toApply = shopImportRows.filter(r => r.checked && !r.isEmpty && !r.aimagMissing && !r.isDuplicateInFile);
+  const toApply = shopImportRows.filter(r => r.checked && !r.isEmpty && !r.aimagMissing && !r.registerMissing && !r.isDuplicateInFile);
   if (!toApply.length) return;
   let added = 0, updated = 0;
   toApply.forEach(r => {
@@ -5836,7 +6155,8 @@ document.getElementById('confirmShopImportBtn').addEventListener('click', () => 
         // БҮРТГЭЛТЭЙ бичиглэлийг хэвээр үлдээнэ — Excel-ийн "дархан уул" нь
         // "Дархан-Уул"-ыг сольж, тайланд аймаг хоёр хуваагдахаас сэргийлнэ.
         name: s.name || r.name, aimag: s.aimag || r.aimag, sum: r.sum || s.sum,
-        category: r.categoryGiven ? r.category : (s.category || r.category),
+        type: r.typeGiven ? r.type : (s.type || 'shop'),
+        position: r.position || s.position || '', email: r.email || s.email || '',
         contact: r.contact || s.contact, phone1: r.phone1 || s.phone1, phone2: r.phone2 || s.phone2, register: r.register || s.register || '',
         facebook: r.facebook || s.facebook, address: r.address || s.address, notes: r.notes || s.notes,
         updatedAt: Date.now()
@@ -5844,7 +6164,7 @@ document.getElementById('confirmShopImportBtn').addEventListener('click', () => 
       updated++;
     } else {
       data.shops.push({
-        id: uid(), name: r.name, aimag: r.aimag, sum: r.sum, category: r.category,
+        id: uid(), type: r.type, name: r.name, aimag: r.aimag, sum: r.sum, position: r.position, email: r.email,
         contact: r.contact, phone1: r.phone1, phone2: r.phone2, register: r.register,
         facebook: r.facebook, address: r.address, notes: r.notes,
         createdAt: Date.now(), updatedAt: Date.now()
@@ -6093,8 +6413,11 @@ document.getElementById('qaAddOrder').addEventListener('click', () => document.g
 
 document.getElementById('addOrderBtn').addEventListener('click', () => {
   if (!data.shops.some(s=>!s.archived) || !data.products.some(p=>!p.archived)) {
-    toast('Эхлээд идэвхтэй дэлгүүр болон бүтээгдэхүүн бүртгэнэ үү', 'err'); return;
+    toast('Эхлээд идэвхтэй харилцагч болон бүтээгдэхүүн бүртгэнэ үү', 'err'); return;
   }
+  // Идэвхтэй дэлгүүр байвал Дэлгүүрээр, үгүй бол Байгууллагаар эхэлнэ.
+  setOrderCustType(data.shops.some(s=>!s.archived && custType(s)==='shop') ? 'shop' : 'org');
+  document.getElementById('orderShop').value = '';
   document.getElementById('orderModalTitle').textContent = 'Захиалга нэмэх';
   document.getElementById('orderId').value = '';
   document.getElementById('orderDate').value = todayStr();
@@ -6132,7 +6455,7 @@ function viewOrder(id){
   }).join('');
   document.getElementById('orderViewBody').innerHTML = `
     <div class="field-row">
-      <div><div class="ov-label">Дэлгүүр</div><div class="ov-val">${esc(shopName)}${shopAimag?' — '+esc(shopAimag):''}</div></div>
+      <div><div class="ov-label">${CUST_TYPE_LABEL[orderCustType(o)]}</div><div class="ov-val">${esc(shopName)}${shopAimag?' — '+esc(shopAimag):''}${shop && custType(shop)==='org' && shop.register ? `<div style="font-size:12.5px;color:var(--muted);">Регистр: ${esc(shop.register)}</div>` : ''}</div></div>
       <div><div class="ov-label">Огноо</div><div class="ov-val">${esc(o.orderDate||'—')}</div></div>
     </div>
     ${(shopContact || shopPhones) ? `<div class="field-row">
@@ -6214,7 +6537,7 @@ function buildOrderSummaryLines(o){
   const shopName = shop ? shop.name : (o.shopName || '—');
   const lines = [];
   lines.push('Нэхий Трейд' + (o.orderNo ? ' — Захиалга №'+o.orderNo : ' — Захиалга'));
-  lines.push('Дэлгүүр: ' + shopName);
+  lines.push(CUST_TYPE_LABEL[orderCustType(o)] + ': ' + shopName);
   lines.push('Огноо: ' + (o.orderDate||'—'));
   lines.push('');
   (o.items||[]).forEach(it => {
@@ -6258,6 +6581,8 @@ document.getElementById('orderViewPrintBtn').addEventListener('click', async () 
   const sigSrc   = getPrintImg(SIGN_KEY);
   const stampSrc = getPrintImg(STAMP_KEY);
   const company  = getCompanyInfo();
+  const isOrgCust = orderCustType(o) === 'org';
+  const custLabel = CUST_TYPE_LABEL[isOrgCust ? 'org' : 'shop'];
   const coVal = (v) => v ? `<b>${esc(v)}</b>` : '<span class="fill">&nbsp;</span>';
   document.getElementById('printArea').innerHTML = `
     <div class="pa-order">
@@ -6266,7 +6591,8 @@ document.getElementById('orderViewPrintBtn').addEventListener('click', async () 
       <div class="half">
         <div class="mt">Захиалгын мэдээлэл</div>
         <div class="ln"><span class="k">Захиалгын №:</span> <b>${esc(o.orderNo ?? '—')}</b></div>
-        <div class="ln"><span class="k">Дэлгүүр:</span> <b>${esc(shopName)}${shopAimag ? ' — '+esc(shopAimag) : ''}</b></div>
+        <div class="ln"><span class="k">${custLabel}:</span> <b>${esc(shopName)}${shopAimag ? ' — '+esc(shopAimag) : ''}</b></div>
+        ${isOrgCust ? `<div class="ln"><span class="k">Регистр:</span> ${shop && shop.register ? `<b>${esc(shop.register)}</b>` : '<span class="fill">&nbsp;</span>'}</div>` : ''}
         <div class="ln"><span class="k">Утас:</span> ${shopPhones ? `<b>${esc(shopPhones)}</b>` : '<span class="fill">&nbsp;</span>'}</div>
         <div class="ln"><span class="k">Огноо:</span> <b>${esc(o.orderDate||'—')}</b></div>
       </div>
@@ -6298,7 +6624,7 @@ document.getElementById('orderViewPrintBtn').addEventListener('click', async () 
     <div class="pa-sign">
       <div class="half">
         <span class="role">Захиалга өгсөн</span>
-        Дэлгүүр: <span class="fill">&nbsp;</span><br>
+        ${custLabel}: <span class="fill">&nbsp;</span><br>
         Нэр: <span class="fill">&nbsp;</span><br>
         Гарын үсэг: <span class="fill">&nbsp;</span><br>
         Огноо: <span class="fill">&nbsp;</span>
@@ -6322,7 +6648,8 @@ document.getElementById('orderViewPrintBtn').addEventListener('click', async () 
 /* ---------------- Зарлагын баримт (НХМаягт БМ-3) ----------------
    Сангийн сайдын 2017 оны 12/05-ны 347 тоот тушаалын хавсралт маягтаар.
    Тохиролцсон дүрэм: дугаар = захиалгын №; огноо = "Дууссан" болсон өдөр;
-   худалдан авагч = холбоо барих хүн (хоосон бол дэлгүүрийн нэр); код = загварын
+   худалдан авагч = байгууллага бол түүний нэр, дэлгүүр бол холбоо барих хүн
+   (хоосон бол дэлгүүрийн нэр); код = загварын
    код; нэгж "ш"; хөнгөлөлтийг нэгжийн үнэд шингээж БҮХЭЛ ₮ болгон бөөрөнхийлнө
    (тиймээс "Дүн" нь захиалгын хуудасны төлөх дүнгээс хэдэн ₮-өөр зөрж болно);
    20-иос цөөн мөр бол хоосон мөрөөр 20 хүртэл дүүргэнэ. */
@@ -6365,7 +6692,10 @@ document.getElementById('orderViewBm3Btn').addEventListener('click', async () =>
   if (imgPending) await Promise.race([Promise.all([prepPrintImg(SIGN_KEY), prepPrintImg(STAMP_KEY)]), new Promise(r => setTimeout(r, 1200))]);
   const o = data.orders.find(x=>x.id===orderViewCurrentId); if (!o) return;
   const shop = data.shops.find(s=>s.id===o.shopId);
-  const buyer = (shop && shop.contact) ? shop.contact : (shop ? shop.name : (o.shopName || ''));
+  // Байгууллага → байгууллагын нэр; дэлгүүр → холбоо барих хүн (хоосон бол дэлгүүрийн нэр).
+  const buyer = orderCustType(o) === 'org'
+    ? (shop ? shop.name : (o.shopName || ''))
+    : ((shop && shop.contact) ? shop.contact : (shop ? shop.name : (o.shopName || '')));
   const buyerReg = shop ? (shop.register || '') : '';
   const company = getCompanyInfo();
   const lines = bm3Lines(o);
@@ -6446,6 +6776,7 @@ document.getElementById('orderViewWhatsappBtn').addEventListener('click', () => 
 function editOrder(id){
   const o = data.orders.find(x=>x.id===id); if (!o) return;
   document.getElementById('orderModalTitle').textContent = 'Захиалга засах' + (o.orderNo ? ' — №'+o.orderNo : '');
+  { const oShop = data.shops.find(x=>x.id===o.shopId); setOrderCustType(oShop ? custType(oShop) : o.shopType); }
   fillSelectOptions(o.shopId);
   document.getElementById('orderId').value = o.id;
   document.getElementById('orderShop').value = o.shopId;
@@ -6480,7 +6811,7 @@ function hardDeleteOrder(id){
 }
 document.getElementById('saveOrderBtn').addEventListener('click', () => {
   const shopId = document.getElementById('orderShop').value;
-  if (!shopId) { formErr('Дэлгүүр сонгоно уу.'); return; }
+  if (!shopId) { formErr((document.getElementById('orderCustType').value === 'org' ? 'Байгууллага' : 'Дэлгүүр') + ' сонгоно уу.'); return; }
   if (!currentOrderItems.length) { formErr('Дор хаяж 1 бараа нэмнэ үү.'); return; }
   if (currentOrderItems.some(it => !Number.isInteger(Number(it.qty)) || Number(it.qty) < 1)) {
     formErr('Захиалгын мөрийн тоо ширхэг 1-ээс дээш бүхэл тоо байх ёстой — засаад дахин хадгална уу.'); return;
@@ -6517,6 +6848,7 @@ document.getElementById('saveOrderBtn').addEventListener('click', () => {
     shopId,
     shopName: shop ? shop.name : '',
     shopAimag: shop ? (shop.aimag||'') : '',
+    shopType: custType(shop),          // харилцагч устсан ч төрөл нь мэдэгдэнэ
     items: currentOrderItems.map(it => {
       const p = data.products.find(x=>x.id===it.productId);
       return { productId: it.productId, productName: p ? p.name : (it.productName||''), size: it.size||'', qty: Number(it.qty||0), unitPrice: Number(it.unitPrice||0), total: Number(it.total||0) };
@@ -6550,8 +6882,8 @@ function csvField(v){
 }
 document.getElementById('exportCsvBtn').addEventListener('click', () => {
   const orders = getReportFilteredOrders();
-  const map = computeAimagBreakdown(orders);
-  let csv = 'Аймаг,Дэлгүүр,Захиалга,Нийт дүн\n';
+  const map = computeAimagBreakdown(orders, getCurrentReportFilters().typeSel);
+  let csv = 'Аймаг,Харилцагч,Захиалга,Нийт дүн\n';
   Object.keys(map).sort().forEach(k => {
     csv += `${csvField(k)},${map[k].shops.size},${map[k].orders},${map[k].total}\n`;
   });
