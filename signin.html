@@ -2269,8 +2269,11 @@ function renderCompanySettings(force){
   const c = getCompanyInfo();
   COMPANY_FIELDS.forEach(f => {
     const el = document.getElementById(COMPANY_INPUT_IDS[f]);
-    // Хэрэглэгч бичиж байх үед (focus) дарж бичихгүй.
-    if (el && (force || document.activeElement !== el)) el.value = c[f];
+    if (!el) return;
+    // Хэрэглэгч бичиж байгаа (focus) эсвэл бичээд хараахан хадгалаагүй талбарыг
+    // фон дээрх синк/render дарж бичихгүй — хадгалаагүй засвар алга болохгүй.
+    const edited = el.dataset.shown !== undefined && el.value !== el.dataset.shown;
+    if (force || (document.activeElement !== el && !edited)) { el.value = c[f]; el.dataset.shown = c[f]; }
   });
 }
 document.getElementById('saveCompanyBtn').addEventListener('click', () => {
