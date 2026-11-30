@@ -843,13 +843,16 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
   #printArea .pa-order .pa-sign .fill{ min-width:170px; }
   /* Гарын үсгийн зураг мөрийн зураасан дээр суух — доод мөрийг түлхэхгүй. */
   #printArea .pa-order .pa-sign .fill.sig{ position:relative; height:18px; }
-  #printArea .pa-order .pa-sign .fill.sig img{ position:absolute; left:10px; bottom:-1px;
-    height:46px; width:auto; max-width:160px; mix-blend-mode:multiply; }
+  /* Зургийг тогтмол хайрцагт (object-fit:contain) багтаана — зураг өргөн/нарийн
+     ямар ч харьцаатай байсан ижил хэмжээтэй, зураасан дээр зүүн доод буланд сууна. */
+  #printArea .pa-order .pa-sign .fill.sig img{ position:absolute; left:6px; bottom:-12px;
+    width:190px; height:52px; object-fit:contain; object-position:left bottom;
+    mix-blend-mode:multiply; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   /* mix-blend-mode:multiply — зургийн ЦАГААН хэсэг тунгалаг мэт болно. Утсаар авсан
      JPG (цагаан дэвсгэртэй) гарын үсэг/тамга дээд, хажуугийн бичвэрийг цагаан
      дөрвөлжнөөр дарахаас сэргийлнэ; PNG (тунгалаг)-д нөлөөгүй. */
-  #printArea .pa-order .pa-stampimg{ position:absolute; right:0; bottom:-10px; width:120px;
-    height:auto; pointer-events:none; mix-blend-mode:multiply;
+  #printArea .pa-order .pa-stampimg{ position:absolute; right:0; bottom:-6px; width:160px;
+    height:130px; object-fit:contain; object-position:right bottom; pointer-events:none; mix-blend-mode:multiply;
     -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 
   /* --- Хөл --- */
@@ -1351,6 +1354,27 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
 
         <div class="panel" style="margin-top:20px;">
           <div class="panel-head">
+            <h2>Төлбөрийн мэдээлэл</h2>
+          </div>
+          <div style="padding:20px;">
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Захиалгын хуудасны "Төлбөрийн мэдээлэл" хэсэгт хэвлэгдэнэ. Google Drive-аар бусад төхөөрөмжид мөн синк хийгдэнэ. Хоосон орхисон талбар хэвлэхэд гараар бөглөх зураастай гарна.</p>
+            <div class="field-row">
+              <div class="field"><label for="companyNameInput">Байгууллагын нэр</label><input type="text" id="companyNameInput" maxlength="120"></div>
+              <div class="field"><label for="companyBankInput">Банк</label><input type="text" id="companyBankInput" maxlength="120"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="companyAccountInput">Дансны дугаар</label><input type="text" id="companyAccountInput" maxlength="120" inputmode="numeric"></div>
+              <div class="field"><label for="companyPhoneInput">Утас</label><input type="text" id="companyPhoneInput" maxlength="120" inputmode="tel"></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn" id="saveCompanyBtn">Хадгалах</button>
+              <button class="btn secondary" id="resetCompanyBtn">Анхны утга руу буцаах</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:20px;">
+          <div class="panel-head">
             <h2>Захиалгын дугаарлалт</h2>
           </div>
           <div style="padding:20px;">
@@ -1621,12 +1645,28 @@ const LEGACY_DISCOUNT_PCT = 10;
 // албан тушаал. 1 админтай систем тул тогтмол утга — өөр хүн болвол энд солино.
 const REPORT_ISSUER_NAME = 'Б.Мөнхцэцэг';
 const REPORT_ISSUER_ROLE = 'Онлайн борлуулалтын ажилтан';
-// Захиалгын хуудасны "Төлбөрийн мэдээлэл" хэсэгт хэвлэгдэх данс. Данс/банк
-// солигдвол ЗӨВХӨН энд өөрчилнө — хэвлэх код өөрөө эдгээрийг л уншина.
+// Захиалгын хуудасны "Төлбөрийн мэдээлэл" хэсгийн АНХНЫ утга. Хэрэглэгч
+// Тохиргоо → "Төлбөрийн мэдээлэл"-ээс өөрчилж болно (data.company-д хадгалагдаж
+// Drive-аар бүх төхөөрөмжид синк хийгдэнэ). Хэвлэх код getCompanyInfo()-г л уншина.
 const COMPANY_NAME = 'Нэхий Трейд ХХК';
 const COMPANY_BANK = 'Голомт банк';
 const COMPANY_ACCOUNT = '4305104589';
 const COMPANY_PHONE = '95054504';
+const COMPANY_FIELDS = ['name', 'bank', 'account', 'phone'];
+const COMPANY_DEFAULTS = { name: COMPANY_NAME, bank: COMPANY_BANK, account: COMPANY_ACCOUNT, phone: COMPANY_PHONE };
+// Drive/нөөцөөс ирсэн company объектыг цэвэрлэнэ. Буруу бол null.
+function normalizeCompany(c){
+  if (!c || typeof c !== 'object' || Array.isArray(c)) return null;
+  const out = { updatedAt: Number.isFinite(Number(c.updatedAt)) ? Number(c.updatedAt) : 0 };
+  COMPANY_FIELDS.forEach(f => { out[f] = String(c[f] == null ? '' : c[f]).trim().slice(0, 120); });
+  return out;
+}
+// Хэвлэхэд ашиглах утга: хэрэглэгч хадгалсан бол түүнийг (хоосон ч байсан —
+// хоосон талбар хэвлэхэд гараар бөглөх зураас болно), үгүй бол анхны утга.
+function getCompanyInfo(){
+  const c = normalizeCompany(data && data.company);
+  return c ? c : { ...COMPANY_DEFAULTS, updatedAt: 0 };
+}
 function saveTokenToStorage(){
   try { localStorage.setItem(TOKEN_KEY, JSON.stringify({ accessToken, tokenExpiresAt })); } catch(e){}
 }
@@ -1709,6 +1749,10 @@ function migrateData(d){
     let maxNo = 0;
     (d.orders||[]).forEach(o => { if (typeof o.orderNo === 'number' && o.orderNo > maxNo) maxNo = o.orderNo; });
     d.nextOrderNo = maxNo + 1;
+  }
+  if (d.company !== undefined) {
+    const c = normalizeCompany(d.company);
+    if (c) d.company = c; else delete d.company;
   }
   return d;
 }
@@ -1883,7 +1927,8 @@ function dataSignature(d){
     (arr||[]).forEach(x => { if (x && x.updatedAt > mx) mx = x.updatedAt; });
     return (arr||[]).length + ':' + mx;
   };
-  return [part(d.shops), part(d.products), part(d.orders), Number(d.nextOrderNo)||1].join('|');
+  return [part(d.shops), part(d.products), part(d.orders), Number(d.nextOrderNo)||1,
+          (d.company && Number(d.company.updatedAt)) || 0].join('|');
 }
 // Drive-с уншсан өгөгдлийг (remote) локал `data`-тай нэгтгэнэ. loadFromDrive()
 // болон doSave() ХОЁУЛАА үүнийг дуудна — ингэснээр өөр төхөөрөмжөөс хадгалсан
@@ -1899,6 +1944,11 @@ function mergeRemoteIntoData(remote){
   data.orders   = mergeById(data.orders,   remote.orders   || []);
   // Дараалсан тоолуур: хоёр талын хамгийн ихийг авна
   data.nextOrderNo = Math.max(Number(data.nextOrderNo)||1, Number(remote.nextOrderNo)||1);
+  // Төлбөрийн мэдээлэл: сүүлд хадгалсан нь (updatedAt их) ялна.
+  const remoteCompany = normalizeCompany(remote.company);
+  if (remoteCompany && (!data.company || remoteCompany.updatedAt > (Number(data.company.updatedAt) || 0))) {
+    data.company = remoteCompany;
+  }
   // Хоёр төхөөрөмж бие биенээ хараагүй байхдаа ИЖИЛ дугаартай захиалга тус тусдаа
   // үүсгэсэн тохиолдол: Drive-д түрүүлж хадгалагдсан нь дугаараа авч үлдэнэ, энэ
   // төхөөрөмж дээрх (хараахан Drive-д хүрээгүй) захиалгад шинэ дугаар олгоно.
@@ -2090,6 +2140,84 @@ function readImageScaled(file, maxW){
     fr.readAsDataURL(file);
   });
 }
+// Утсаар авсан гарын үсэг/тамганы зурагт ихэвчлэн их цагаан/саарал зай байдаг тул
+// хэвлэхэд бэх нь жижигхэн, буруу байрлалтай харагддаг байв. Энд:
+//  1) дэвсгэрийн өнгийг (хүрээний пикселийн медиан) тодорхойлж тунгалаг болгоно
+//     (саарал дэвсгэр хэвлэлтэд саарал дөрвөлжин болж гарахгүй);
+//  2) бэхний хүрээгээр тайрч (crop) авна — зураг хайрцгаа бүрэн дүүргэнэ.
+// Эх зураг localStorage-д ХЭВЭЭР үлдэнэ; цэвэрлэсэн хувилбар зөвхөн санах ойд.
+function cleanSignImage(src){
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onerror = () => resolve(src);
+    img.onload = () => {
+      try {
+        const scale = Math.min(1, 1200 / Math.max(img.width || 1, img.height || 1));
+        const w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        const id = ctx.getImageData(0, 0, w, h), px = id.data;
+        const lum = (i) => 0.299*px[i] + 0.587*px[i+1] + 0.114*px[i+2];
+        // Хүрээний пикселүүд
+        const border = [], step = Math.max(1, Math.floor((w + h) / 400));
+        for (let x = 0; x < w; x += step) { border.push((x)*4, ((h-1)*w + x)*4); }
+        for (let y = 0; y < h; y += step) { border.push((y*w)*4, (y*w + w-1)*4); }
+        const transparentBg = border.filter(i => px[i+3] < 40).length > border.length / 2;
+        let bgL = 255;
+        if (!transparentBg) {
+          const ls = border.map(lum).sort((a,b)=>a-b);
+          bgL = ls[Math.floor(ls.length / 2)];
+          if (bgL < 110) return resolve(src);       // бараан дэвсгэр — хөндөхгүй
+        }
+        let minX = w, minY = h, maxX = -1, maxY = -1;
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const i = (y*w + x)*4;
+            let a = px[i+3];
+            if (!transparentBg) {
+              const t = bgL - lum(i);              // дэвсгэрээс хэр бараан
+              const k = Math.max(0, Math.min(1, (t - 22) / 38));
+              a = Math.round(a * k);
+              px[i+3] = a;
+            }
+            if (a > 60) { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+          }
+        }
+        if (maxX < 0 || (maxX - minX) < 6 || (maxY - minY) < 6) return resolve(src);  // бэх олдсонгүй
+        ctx.putImageData(id, 0, 0);
+        const pad = Math.round(Math.max(maxX - minX, maxY - minY) * 0.03) + 2;
+        minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad);
+        maxX = Math.min(w - 1, maxX + pad); maxY = Math.min(h - 1, maxY + pad);
+        const cw = maxX - minX + 1, ch = maxY - minY + 1;
+        const o = document.createElement('canvas'); o.width = cw; o.height = ch;
+        o.getContext('2d').drawImage(c, minX, minY, cw, ch, 0, 0, cw, ch);
+        resolve(o.toDataURL('image/png'));
+      } catch(e){ resolve(src); }
+    };
+    img.src = src;
+  });
+}
+const _printImgCache = {};   // key -> { src, clean }
+function prepPrintImg(key){
+  const src = getStoredImg(key);
+  if (!src) { delete _printImgCache[key]; return Promise.resolve(''); }
+  const hit = _printImgCache[key];
+  if (hit && hit.src === src) return hit.promise;
+  const entry = { src, clean: '' };
+  entry.promise = cleanSignImage(src).then(clean => { entry.clean = clean; return clean; });
+  _printImgCache[key] = entry;
+  return entry.promise;
+}
+// Хэвлэхэд: цэвэрлэсэн хувилбар бэлэн бол түүнийг, эс бол эх зургийг.
+function getPrintImg(key){
+  const src = getStoredImg(key);
+  if (!src) return '';
+  const hit = _printImgCache[key];
+  if (hit && hit.src === src && hit.clean) return hit.clean;
+  prepPrintImg(key);
+  return src;
+}
 function renderSignStampSettings(){
   [['signPreview', SIGN_KEY, 'Гарын үсэг'], ['stampPreview', STAMP_KEY, 'Тамга']].forEach(pair => {
     const el = document.getElementById(pair[0]); if (!el) return;
@@ -2097,6 +2225,7 @@ function renderSignStampSettings(){
     // src нь зөвхөн энэ аппын canvas-аас үүссэн data: URL — гаднаас ирдэггүй.
     el.innerHTML = src ? '<img src="' + src + '" alt="' + pair[2] + '">'
                        : '<span class="sig-empty">Ороогүй байна</span>';
+    prepPrintImg(pair[1]);
   });
 }
 function wireImgPicker(btnId, clearId, fileId, key, maxW, label){
@@ -2135,6 +2264,33 @@ document.getElementById('saveNextOrderNoBtn').addEventListener('click', () => {
   queueSave();
   toast('Дараагийн захиалгын дугаар хадгалагдлаа', 'ok');
 });
+const COMPANY_INPUT_IDS = { name: 'companyNameInput', bank: 'companyBankInput', account: 'companyAccountInput', phone: 'companyPhoneInput' };
+function renderCompanySettings(force){
+  const c = getCompanyInfo();
+  COMPANY_FIELDS.forEach(f => {
+    const el = document.getElementById(COMPANY_INPUT_IDS[f]);
+    // Хэрэглэгч бичиж байх үед (focus) дарж бичихгүй.
+    if (el && (force || document.activeElement !== el)) el.value = c[f];
+  });
+}
+document.getElementById('saveCompanyBtn').addEventListener('click', () => {
+  const next = { updatedAt: Date.now() };
+  COMPANY_FIELDS.forEach(f => {
+    const el = document.getElementById(COMPANY_INPUT_IDS[f]);
+    next[f] = String(el ? el.value : '').trim().slice(0, 120);
+  });
+  data.company = next;
+  queueSave();
+  renderCompanySettings(true);
+  toast('Төлбөрийн мэдээлэл хадгалагдлаа', 'ok');
+});
+document.getElementById('resetCompanyBtn').addEventListener('click', () => {
+  if (!confirm('Төлбөрийн мэдээллийг анхны утга руу (' + COMPANY_NAME + ', ' + COMPANY_BANK + ', ' + COMPANY_ACCOUNT + ', ' + COMPANY_PHONE + ') буцаах уу?')) return;
+  data.company = { ...COMPANY_DEFAULTS, updatedAt: Date.now() };
+  queueSave();
+  renderCompanySettings(true);
+  toast('Анхны утга руу буцлаа', 'ok');
+});
 function renderSettings(){
   const grid = document.getElementById('themeGrid');
   if (!grid) return;
@@ -2156,6 +2312,7 @@ function renderSettings(){
 
   renderSignStampSettings();
   renderAutoAuthSettings();
+  renderCompanySettings();
 
   const nextNoInput = document.getElementById('nextOrderNoInput');
   if (nextNoInput && document.activeElement !== nextNoInput) {
@@ -2181,6 +2338,7 @@ window.addEventListener('load', () => {
   if (!Array.isArray(data.products)) data.products = [];
   if (!Array.isArray(data.orders)) data.orders = [];
   initGSI();
+  setTimeout(() => { prepPrintImg(SIGN_KEY); prepPrintImg(STAMP_KEY); }, 1500);
 });
 
 let gsiAttempts = 0;
@@ -2952,6 +3110,7 @@ function countMissingOnRemote(remote){
   const rt = (remote.tombstones && typeof remote.tombstones === 'object') ? remote.tombstones : {};
   Object.keys(data.tombstones || {}).forEach(id => { if (!(Number(rt[id]) >= data.tombstones[id])) missing++; });
   if ((Number(data.nextOrderNo) || 1) > (Number(remote.nextOrderNo) || 1)) missing++;
+  if (data.company && (Number(data.company.updatedAt) || 0) > (Number(remote.company && remote.company.updatedAt) || 0)) missing++;
   return missing;
 }
 async function verifyDriveConsistency(){
@@ -3107,6 +3266,7 @@ async function restoreDriveBackup(fileId, label){
     // хуучин хувилбар (updatedAt нь их) дараагийн синкээр давамгайлж, сэргээлт буцна.
     const now = Date.now();
     ['shops','products','orders'].forEach(k => { incoming[k].forEach(x => { x.updatedAt = now; }); });
+    if (!normalizeCompany(incoming.company) && data.company) incoming.company = data.company;
     data = incoming;
     if (!data.tombstones) data.tombstones = {};
     migrateData(data);
@@ -3351,6 +3511,7 @@ document.getElementById('backupRestoreFile').addEventListener('change', (e) => {
     // хуваалцсан файлыг Ч мөн дарж бичдэг тул анхааруулгад үүнийг тодорхой дурдана.
     const summary = `Энэ файлд ${incoming.shops.length} дэлгүүр, ${incoming.products.length} бараа, ${incoming.orders.length} захиалга байна.\n\nОДООГИЙН өгөгдлийг (энэ төхөөрөмж дээрх локал өгөгдөл, МӨН Google Drive дээрх хуваалцсан файл ХОЁУЛАНГ) ЭНЭ файлаар БҮРЭН СОЛИХ уу?\n\n⚠ Өөр төхөөрөмж (утас г.м.) дээр нээлттэй байгаа өгөгдөл тэр төхөөрөмж дараа нь синк хийхэд Drive руу буцаж нэгтгэгдэж болно — бүрэн цэвэр сэргээлт хүсвэл бусад төхөөрөмжөө эхлээд "Гарах" хийнэ үү. Энэ үйлдлийг буцаах боломжгүй!`;
     if (!confirm(summary)) { e.target.value = ''; return; }
+    if (!normalizeCompany(incoming.company) && data.company) incoming.company = data.company;
     data = incoming;
     if (!data.tombstones) data.tombstones = {};
     migrateData(data);
@@ -6013,8 +6174,12 @@ function buildOrderSummaryLines(o){
   if (o.notes) { lines.push(''); lines.push('Тэмдэглэл: ' + o.notes); }
   return lines;
 }
-document.getElementById('orderViewPrintBtn').addEventListener('click', () => {
+document.getElementById('orderViewPrintBtn').addEventListener('click', async () => {
   if (!orderViewCurrentId) return;
+  // Гарын үсэг/тамганы цэвэрлэсэн хувилбар бэлэн болохыг (дээд тал нь 1.2 сек) хүлээнэ.
+  // Бэлэн бол (эсвэл зураггүй бол) хүлээхгүй — хэвлэх цонх шууд нээгдэнэ.
+  const imgPending = [SIGN_KEY, STAMP_KEY].some(k => { const src = getStoredImg(k), h = _printImgCache[k]; return src && !(h && h.src === src && h.clean); });
+  if (imgPending) await Promise.race([Promise.all([prepPrintImg(SIGN_KEY), prepPrintImg(STAMP_KEY)]), new Promise(r => setTimeout(r, 1200))]);
   const o = data.orders.find(x=>x.id===orderViewCurrentId); if (!o) return;
   const shop = data.shops.find(s=>s.id===o.shopId);
   const shopName = shop ? shop.name : (o.shopName || '—');
@@ -6032,8 +6197,10 @@ document.getElementById('orderViewPrintBtn').addEventListener('click', () => {
     groupSet.add(modelCode + '||' + name);
     return `<tr><td class="num">${i+1}</td><td>${esc(modelCode)}</td><td>${esc(name)}</td><td class="ctr">${esc(it.size||'—')}</td><td class="num">${it.qty}</td><td class="num">${money(it.unitPrice)} ₮</td><td class="num">${money(it.total)} ₮</td></tr>`;
   }).join('');
-  const sigSrc   = getStoredImg(SIGN_KEY);
-  const stampSrc = getStoredImg(STAMP_KEY);
+  const sigSrc   = getPrintImg(SIGN_KEY);
+  const stampSrc = getPrintImg(STAMP_KEY);
+  const company  = getCompanyInfo();
+  const coVal = (v) => v ? `<b>${esc(v)}</b>` : '<span class="fill">&nbsp;</span>';
   document.getElementById('printArea').innerHTML = `
     <div class="pa-order">
     <div class="pa-title">ЗАХИАЛГЫН ХУУДАС</div>
@@ -6047,10 +6214,10 @@ document.getElementById('orderViewPrintBtn').addEventListener('click', () => {
       </div>
       <div class="half">
         <div class="mt">Төлбөрийн мэдээлэл</div>
-        <div class="ln"><span class="k">Байгууллагын нэр:</span> <b>${esc(COMPANY_NAME)}</b></div>
-        <div class="ln"><span class="k">Банк:</span> <b>${esc(COMPANY_BANK)}</b></div>
-        <div class="ln"><span class="k">Дансны дугаар:</span> <b>${esc(COMPANY_ACCOUNT)}</b></div>
-        <div class="ln"><span class="k">Утас:</span> <b>${esc(COMPANY_PHONE)}</b></div>
+        <div class="ln"><span class="k">Байгууллагын нэр:</span> ${coVal(company.name)}</div>
+        <div class="ln"><span class="k">Банк:</span> ${coVal(company.bank)}</div>
+        <div class="ln"><span class="k">Дансны дугаар:</span> ${coVal(company.account)}</div>
+        <div class="ln"><span class="k">Утас:</span> ${coVal(company.phone)}</div>
       </div>
     </div>
     <table>
@@ -6089,7 +6256,7 @@ document.getElementById('orderViewPrintBtn').addEventListener('click', () => {
         ? `<img class="pa-stampimg" src="${stampSrc}" alt="">`
         : `<div class="pa-seal"><div><div class="t1">ТАМГА</div><div class="t2">байрлуулах</div></div></div>`}
     </div>
-    <div class="pa-foot">${esc(COMPANY_NAME)} · Хэвлэсэн: ${esc(new Date().toLocaleString('mn-MN'))}</div>
+    <div class="pa-foot">${esc(company.name || COMPANY_NAME)} · Хэвлэсэн: ${esc(new Date().toLocaleString('mn-MN'))}</div>
     </div>
   `;
   printWhenImagesReady();
