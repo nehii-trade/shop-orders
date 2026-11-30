@@ -859,6 +859,44 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
   #printArea .pa-foot{ margin-top:22px; padding-top:8px; border-top:1px dashed #b7c8db;
     font-size:10px; color:#8a97a8; text-align:center; letter-spacing:.5px; }
 
+  /* --- Зарлагын баримт (НХМаягт БМ-3) — цаасан маягттай адил хар-цагаан --- */
+  #printArea .pa-bm3{ color:#000; font-family:'Noto Sans',Arial,sans-serif; font-size:12px; }
+  #printArea .pa-bm3 .bm3-top{ display:flex; justify-content:space-between; align-items:flex-start; font-size:11px; }
+  #printArea .pa-bm3 .bm3-order{ text-align:right; line-height:1.35; }
+  #printArea .pa-bm3 .bm3-title{ text-align:center; font-weight:700; font-size:17px; margin:16px 0 14px; letter-spacing:.5px; }
+  #printArea .pa-bm3 .bm3-no{ display:inline-block; min-width:70px; border-bottom:1px solid #000; text-align:center; }
+  #printArea .pa-bm3 .bm3-parties{ display:flex; gap:40px; }
+  #printArea .pa-bm3 .bm3-party{ flex:1 1 50%; }
+  #printArea .pa-bm3 .bm3-val{ border-bottom:1px solid #000; min-height:18px; text-align:center; font-weight:600; }
+  #printArea .pa-bm3 .bm3-cap{ font-size:10.5px; text-align:center; margin:1px 0 6px; }
+  #printArea .pa-bm3 .bm3-regrow{ display:flex; align-items:center; gap:8px; font-size:12px; }
+  #printArea .pa-bm3 .bm3-reg{ display:inline-flex; }
+  #printArea .pa-bm3 .bm3-reg .rb{ width:19px; height:21px; border:1px solid #000; margin-left:-1px; display:inline-flex;
+    align-items:center; justify-content:center; font-weight:600; font-size:12px; }
+  #printArea .pa-bm3 .bm3-row2{ margin:14px 0 8px; align-items:flex-end; }
+  #printArea .pa-bm3 .bm3-date{ font-size:12px; }
+  #printArea .pa-bm3 table.bm3-table{ table-layout:fixed; margin:4px 0 10px; }
+  #printArea .pa-bm3 table.bm3-table th{ background:#fff !important; color:#000 !important; border:1px solid #000;
+    text-align:center; font-weight:600; font-size:11px; padding:3px 4px; line-height:1.2; }
+  #printArea .pa-bm3 table.bm3-table td{ border:1px solid #000; padding:2px 5px; height:22px; font-size:11.5px;
+    background:#fff !important; overflow:hidden; word-break:break-word; }
+  #printArea .pa-bm3.dense table.bm3-table td{ height:17px; padding:1px 4px; font-size:10.5px; }
+  #printArea .pa-bm3 table.bm3-table td.ctr{ text-align:center; }
+  #printArea .pa-bm3 table.bm3-table td.num{ text-align:right; white-space:nowrap; }
+  #printArea .pa-bm3 table.bm3-table tfoot td{ font-weight:700; }
+  #printArea .pa-bm3 .bm3-sumlbl{ text-align:center; }
+  #printArea .pa-bm3 .bm3-sign{ display:flex; align-items:flex-start; gap:18px; margin-top:6px; page-break-inside:avoid; }
+  #printArea .pa-bm3 .bm3-stamp{ width:170px; flex:none; position:relative; font-weight:600; padding:30px 0 0 50px; min-height:110px; }
+  #printArea .pa-bm3 .bm3-stampimg{ position:absolute; left:0; top:-6px; width:160px; height:125px; object-fit:contain;
+    object-position:center; mix-blend-mode:multiply; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  #printArea .pa-bm3 .bm3-signlines{ flex:1; }
+  #printArea .pa-bm3 .bm3-signlines .sl{ display:flex; align-items:flex-end; gap:4px; height:34px; font-size:12px; }
+  #printArea .pa-bm3 .bm3-signlines .lbl{ width:190px; flex:none; }
+  #printArea .pa-bm3 .bm3-signlines .dots{ border-bottom:1px dotted #000; height:18px; position:relative; }
+  #printArea .pa-bm3 .bm3-signlines .dots.sig{ flex:1 1 55%; }
+  #printArea .pa-bm3 .bm3-signlines .dots.nm{ flex:1 1 45%; text-align:center; line-height:18px; }
+  #printArea .pa-bm3 .bm3-signlines .dots.sig img{ position:absolute; left:10px; bottom:-10px; width:150px; height:44px;
+    object-fit:contain; object-position:left bottom; mix-blend-mode:multiply; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   #printArea tr, #printArea .pa-sign, #printArea .pa-summary-wrap{ page-break-inside:avoid; }
 }
 </style>
@@ -1357,7 +1395,7 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
             <h2>Төлбөрийн мэдээлэл</h2>
           </div>
           <div style="padding:20px;">
-            <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Захиалгын хуудасны "Төлбөрийн мэдээлэл" хэсэгт хэвлэгдэнэ. Google Drive-аар бусад төхөөрөмжид мөн синк хийгдэнэ. Хоосон орхисон талбар хэвлэхэд гараар бөглөх зураастай гарна.</p>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Захиалгын хуудасны "Төлбөрийн мэдээлэл" хэсэг болон зарлагын баримтад хэвлэгдэнэ. Google Drive-аар бусад төхөөрөмжид мөн синк хийгдэнэ. Хоосон орхисон талбар хэвлэхэд гараар бөглөх зураастай гарна.</p>
             <div class="field-row">
               <div class="field"><label for="companyNameInput">Байгууллагын нэр</label><input type="text" id="companyNameInput" maxlength="120"></div>
               <div class="field"><label for="companyBankInput">Банк</label><input type="text" id="companyBankInput" maxlength="120"></div>
@@ -1365,6 +1403,10 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
             <div class="field-row">
               <div class="field"><label for="companyAccountInput">Дансны дугаар</label><input type="text" id="companyAccountInput" maxlength="120" inputmode="numeric"></div>
               <div class="field"><label for="companyPhoneInput">Утас</label><input type="text" id="companyPhoneInput" maxlength="120" inputmode="tel"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="companyRegisterInput">Регистрийн № <span style="font-weight:400;">(зарлагын баримтад)</span></label><input type="text" id="companyRegisterInput" maxlength="20" autocomplete="off"></div>
+              <div></div>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               <button class="btn" id="saveCompanyBtn">Хадгалах</button>
@@ -1417,6 +1459,7 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
         <div class="field"><label for="shopPhone1">Утас 1</label><input type="text" id="shopPhone1" placeholder="99001122"></div>
         <div class="field"><label for="shopPhone2">Утас 2</label><input type="text" id="shopPhone2" placeholder="(заавал биш)"></div>
       </div>
+      <div class="field"><label for="shopRegister">Регистрийн №</label><input type="text" id="shopRegister" maxlength="20" autocomplete="off" placeholder="(заавал биш — зарлагын баримтад хэвлэгдэнэ)"></div>
       <div class="field"><label for="shopFacebook">Facebook хуудас</label><input type="url" id="shopFacebook" placeholder="https://facebook.com/..."></div>
       <div class="field"><label for="shopAddress">Байршил хаяг</label><input type="text" id="shopAddress"></div>
       <div class="field"><label for="shopNotes">Тэмдэглэл</label><textarea id="shopNotes" rows="2"></textarea></div>
@@ -1494,7 +1537,7 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
         <label for="shopImportFile">Excel файл сонгох (.xlsx)</label>
         <input type="file" id="shopImportFile" accept=".xlsx,.xls">
         <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">
-          Багана: Дэлгүүрийн нэр, Аймаг, Сум, Ангилал, Холбоо барих хүн, Утас 1, Утас 2, Facebook, Байршил хаяг, Тэмдэглэл — эхний мөр толгой байх ёстой. Ангилал баганад "Дотоодын дэлгүүр" эсвэл "Гадны дэлгүүр" гэж бичнэ.
+          Багана: Дэлгүүрийн нэр, Аймаг, Сум, Ангилал, Холбоо барих хүн, Утас 1, Утас 2, Регистрийн №, Facebook, Байршил хаяг, Тэмдэглэл — эхний мөр толгой байх ёстой. Ангилал баганад "Дотоодын дэлгүүр" эсвэл "Гадны дэлгүүр" гэж бичнэ.
         </div>
         <button type="button" class="btn secondary" id="downloadShopImportTemplateBtn" style="margin-top:10px;">Жишээ Excel файл татах</button>
       </div>
@@ -1538,6 +1581,7 @@ tbody tr:hover{background:rgba(166,89,46,.04);}
     <div class="modal-foot">
       <button class="btn secondary" data-close="orderViewModal">Хаах</button>
       <button class="btn secondary" id="orderViewPrintBtn">Хэвлэх / PDF</button>
+      <button class="btn secondary" id="orderViewBm3Btn" title="Зөвхөн &quot;Дууссан&quot; төлөвтэй захиалгад">Зарлагын баримт</button>
       <button class="btn secondary" id="orderViewWhatsappBtn">WhatsApp</button>
       <button class="btn" id="orderViewEditBtn">Засах</button>
     </div>
@@ -1652,8 +1696,9 @@ const COMPANY_NAME = 'Нэхий Трейд ХХК';
 const COMPANY_BANK = 'Голомт банк';
 const COMPANY_ACCOUNT = '4305104589';
 const COMPANY_PHONE = '95054504';
-const COMPANY_FIELDS = ['name', 'bank', 'account', 'phone'];
-const COMPANY_DEFAULTS = { name: COMPANY_NAME, bank: COMPANY_BANK, account: COMPANY_ACCOUNT, phone: COMPANY_PHONE };
+const COMPANY_FIELDS = ['name', 'bank', 'account', 'phone', 'register'];
+// register — байгууллагын регистрийн № (зарлагын баримт БМ-3-т хэвлэгдэнэ). Анхдагч хоосон.
+const COMPANY_DEFAULTS = { name: COMPANY_NAME, bank: COMPANY_BANK, account: COMPANY_ACCOUNT, phone: COMPANY_PHONE, register: '' };
 // Drive/нөөцөөс ирсэн company объектыг цэвэрлэнэ. Буруу бол null.
 function normalizeCompany(c){
   if (!c || typeof c !== 'object' || Array.isArray(c)) return null;
@@ -2264,7 +2309,7 @@ document.getElementById('saveNextOrderNoBtn').addEventListener('click', () => {
   queueSave();
   toast('Дараагийн захиалгын дугаар хадгалагдлаа', 'ok');
 });
-const COMPANY_INPUT_IDS = { name: 'companyNameInput', bank: 'companyBankInput', account: 'companyAccountInput', phone: 'companyPhoneInput' };
+const COMPANY_INPUT_IDS = { name: 'companyNameInput', bank: 'companyBankInput', account: 'companyAccountInput', phone: 'companyPhoneInput', register: 'companyRegisterInput' };
 function renderCompanySettings(force){
   const c = getCompanyInfo();
   COMPANY_FIELDS.forEach(f => {
@@ -2288,8 +2333,8 @@ document.getElementById('saveCompanyBtn').addEventListener('click', () => {
   toast('Төлбөрийн мэдээлэл хадгалагдлаа', 'ok');
 });
 document.getElementById('resetCompanyBtn').addEventListener('click', () => {
-  if (!confirm('Төлбөрийн мэдээллийг анхны утга руу (' + COMPANY_NAME + ', ' + COMPANY_BANK + ', ' + COMPANY_ACCOUNT + ', ' + COMPANY_PHONE + ') буцаах уу?')) return;
-  data.company = { ...COMPANY_DEFAULTS, updatedAt: Date.now() };
+  if (!confirm('Төлбөрийн мэдээллийг анхны утга руу (' + COMPANY_NAME + ', ' + COMPANY_BANK + ', ' + COMPANY_ACCOUNT + ', ' + COMPANY_PHONE + ') буцаах уу? Регистрийн № хэвээр үлдэнэ.')) return;
+  data.company = { ...COMPANY_DEFAULTS, register: getCompanyInfo().register || '', updatedAt: Date.now() };
   queueSave();
   renderCompanySettings(true);
   toast('Анхны утга руу буцлаа', 'ok');
@@ -5239,7 +5284,7 @@ document.getElementById('orderModal').addEventListener('change', scheduleOrderDr
 /* ---------------- Shops CRUD ---------------- */
 document.getElementById('addShopBtn').addEventListener('click', () => {
   document.getElementById('shopModalTitle').textContent = 'Дэлгүүр нэмэх';
-  ['shopId','shopName','shopAimag','shopSum','shopContact','shopPhone1','shopPhone2','shopFacebook','shopAddress','shopNotes'].forEach(id => document.getElementById(id).value = '');
+  ['shopId','shopName','shopAimag','shopSum','shopContact','shopPhone1','shopPhone2','shopRegister','shopFacebook','shopAddress','shopNotes'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('shopCategory').value = 'domestic';
   openModal('shopModal');
 });
@@ -5266,6 +5311,7 @@ function viewShop(id){
     </div>
     <div class="field-row">
       <div><div class="ov-label">Утас</div><div class="ov-val">${esc(phones)}</div></div>
+      <div><div class="ov-label">Регистрийн №</div><div class="ov-val">${esc(s.register||'—')}</div></div>
     </div>
     <div class="field-row">
       <div><div class="ov-label">Facebook</div><div class="ov-val">${fb}</div></div>
@@ -5297,6 +5343,7 @@ function editShop(id){
   document.getElementById('shopContact').value = s.contact||'';
   document.getElementById('shopPhone1').value = s.phone1||'';
   document.getElementById('shopPhone2').value = s.phone2||'';
+  document.getElementById('shopRegister').value = s.register||'';
   document.getElementById('shopFacebook').value = s.facebook||'';
   document.getElementById('shopAddress').value = s.address||'';
   document.getElementById('shopNotes').value = s.notes||'';
@@ -5340,6 +5387,7 @@ document.getElementById('saveShopBtn').addEventListener('click', () => {
     contact: document.getElementById('shopContact').value.trim(),
     phone1: document.getElementById('shopPhone1').value.trim(),
     phone2: document.getElementById('shopPhone2').value.trim(),
+    register: document.getElementById('shopRegister').value.trim(),
     facebook,
     address: document.getElementById('shopAddress').value.trim(),
     notes: document.getElementById('shopNotes').value.trim(),
@@ -5625,6 +5673,7 @@ const SHOP_IMPORT_HEADERS = {
   contact: 'Холбоо барих хүн',
   phone1: 'Утас 1',
   phone2: 'Утас 2',
+  register: 'Регистрийн №',
   facebook: 'Facebook',
   address: 'Байршил хаяг',
   notes: 'Тэмдэглэл'
@@ -5637,6 +5686,7 @@ const SHOP_IMPORT_ALIASES = {
   contact: ['Холбоо барих хүн', 'Холбоо барих'],
   phone1: ['Утас 1', 'Утас1', 'Утас'],
   phone2: ['Утас 2', 'Утас2'],
+  register: ['Регистрийн №', 'Регистрийн дугаар', 'Регистр', 'РД'],
   facebook: ['Facebook', 'Facebook хуудас', 'FB'],
   address: ['Байршил хаяг', 'Хаяг', 'Байршил'],
   notes: ['Тэмдэглэл']
@@ -5649,7 +5699,7 @@ function parseShopCategoryValue(v){
 document.getElementById('downloadShopImportTemplateBtn').addEventListener('click', () => {
   if (!ensureXlsxAvailable()) return;
   const headers = Object.values(SHOP_IMPORT_HEADERS);
-  const sampleRow = ['Ашид гутлын дэлгүүр', 'Дархан-Уул', 'Дархан', 'Дотоодын дэлгүүр', 'Бат-Эрдэнэ', '99001122', '', '', 'Төв зах, 3-р байр', ''];
+  const sampleRow = ['Ашид гутлын дэлгүүр', 'Дархан-Уул', 'Дархан', 'Дотоодын дэлгүүр', 'Бат-Эрдэнэ', '99001122', '', '', '', 'Төв зах, 3-р байр', ''];
   const rows = [headers, sampleRow];
   const ws = XLSX.utils.aoa_to_sheet(rows);
   autoSizeColumns(ws, rows);
@@ -5709,6 +5759,7 @@ function parseShopImportRows(raw){
     const contact = getFieldFromRow(r, SHOP_IMPORT_ALIASES.contact);
     const phone1 = getFieldFromRow(r, SHOP_IMPORT_ALIASES.phone1);
     const phone2 = getFieldFromRow(r, SHOP_IMPORT_ALIASES.phone2);
+    const register = getFieldFromRow(r, SHOP_IMPORT_ALIASES.register);
     let facebook = getFieldFromRow(r, SHOP_IMPORT_ALIASES.facebook);
     if (facebook && !isSafeHttpsUrl(facebook)) facebook = '';
     const address = getFieldFromRow(r, SHOP_IMPORT_ALIASES.address);
@@ -5723,7 +5774,7 @@ function parseShopImportRows(raw){
     if (!isEmpty && nameKey) seenInBatch[nameKey] = (seenInBatch[nameKey]||0) + 1;
     const existing = name ? byName[nameKey] : null;
     return {
-      name, aimag, sum, category, categoryGiven, contact, phone1, phone2, facebook, address, notes,
+      name, aimag, sum, category, categoryGiven, contact, phone1, phone2, register, facebook, address, notes,
       isEmpty, isDuplicateInFile, aimagMissing,
       existingId: existing ? existing.id : null,
       existingLabel: existing ? `${existing.aimag||'—'} · ${existing.contact||'—'}` : '',
@@ -5786,7 +5837,7 @@ document.getElementById('confirmShopImportBtn').addEventListener('click', () => 
         // "Дархан-Уул"-ыг сольж, тайланд аймаг хоёр хуваагдахаас сэргийлнэ.
         name: s.name || r.name, aimag: s.aimag || r.aimag, sum: r.sum || s.sum,
         category: r.categoryGiven ? r.category : (s.category || r.category),
-        contact: r.contact || s.contact, phone1: r.phone1 || s.phone1, phone2: r.phone2 || s.phone2,
+        contact: r.contact || s.contact, phone1: r.phone1 || s.phone1, phone2: r.phone2 || s.phone2, register: r.register || s.register || '',
         facebook: r.facebook || s.facebook, address: r.address || s.address, notes: r.notes || s.notes,
         updatedAt: Date.now()
       } : s);
@@ -5794,7 +5845,7 @@ document.getElementById('confirmShopImportBtn').addEventListener('click', () => 
     } else {
       data.shops.push({
         id: uid(), name: r.name, aimag: r.aimag, sum: r.sum, category: r.category,
-        contact: r.contact, phone1: r.phone1, phone2: r.phone2,
+        contact: r.contact, phone1: r.phone1, phone2: r.phone2, register: r.register,
         facebook: r.facebook, address: r.address, notes: r.notes,
         createdAt: Date.now(), updatedAt: Date.now()
       });
@@ -6107,6 +6158,10 @@ function viewOrder(id){
       </div>`).join('')}</div>` : ''}
     ${o.archived ? `<div style="color:var(--brick);font-size:12.5px;">⚠ Энэ захиалга архивлагдсан байна</div>` : ''}
   `;
+  // Зарлагын баримт зөвхөн "Дууссан" захиалгад.
+  const bm3Btn = document.getElementById('orderViewBm3Btn');
+  bm3Btn.disabled = o.status !== 'done';
+  bm3Btn.title = o.status === 'done' ? 'Зарлагын баримт (НХМаягт БМ-3) хэвлэх' : 'Зөвхөн "Дууссан" төлөвтэй захиалгад хэвлэнэ';
   openModal('orderViewModal');
 }
 document.getElementById('orderViewEditBtn').addEventListener('click', () => {
@@ -6260,6 +6315,115 @@ document.getElementById('orderViewPrintBtn').addEventListener('click', async () 
         : `<div class="pa-seal"><div><div class="t1">ТАМГА</div><div class="t2">байрлуулах</div></div></div>`}
     </div>
     <div class="pa-foot">${esc(company.name || COMPANY_NAME)} · Хэвлэсэн: ${esc(new Date().toLocaleString('mn-MN'))}</div>
+    </div>
+  `;
+  printWhenImagesReady();
+});
+/* ---------------- Зарлагын баримт (НХМаягт БМ-3) ----------------
+   Сангийн сайдын 2017 оны 12/05-ны 347 тоот тушаалын хавсралт маягтаар.
+   Тохиролцсон дүрэм: дугаар = захиалгын №; огноо = "Дууссан" болсон өдөр;
+   худалдан авагч = холбоо барих хүн (хоосон бол дэлгүүрийн нэр); код = загварын
+   код; нэгж "ш"; хөнгөлөлтийг нэгжийн үнэд шингээж БҮХЭЛ ₮ болгон бөөрөнхийлнө
+   (тиймээс "Дүн" нь захиалгын хуудасны төлөх дүнгээс хэдэн ₮-өөр зөрж болно);
+   20-иос цөөн мөр бол хоосон мөрөөр 20 хүртэл дүүргэнэ. */
+function orderDoneDate(o){
+  const hist = Array.isArray(o.statusHistory) ? o.statusHistory.filter(h => h && h.status === 'done' && h.changedAt) : [];
+  if (hist.length) {
+    const last = hist.reduce((a,b) => (b.changedAt > a.changedAt ? b : a));
+    return localDateStr(new Date(last.changedAt));
+  }
+  return o.orderDate || todayStr();
+}
+function bm3DateText(dateStr){
+  const d = parseLocalDate(dateStr);
+  if (!d || isNaN(d.getTime())) return '20 .... оны .... сарын ..... өдөр';
+  return `${d.getFullYear()} оны ${d.getMonth()+1} сарын ${d.getDate()} өдөр`;
+}
+// Регистрийн дугаарыг нүд бүрт нэг тэмдэгтээр (хоосон бол 7 хоосон нүд).
+function bm3RegBoxes(reg){
+  const chars = [...String(reg || '').replace(/\s+/g, '')];
+  const n = Math.max(7, chars.length);
+  let html = '';
+  for (let i = 0; i < n; i++) html += `<span class="rb">${chars[i] ? esc(chars[i]) : '&nbsp;'}</span>`;
+  return `<span class="bm3-reg">${html}</span>`;
+}
+function bm3Lines(o){
+  const pct = orderDiscountPct(o);
+  return (o.items||[]).map(it => {
+    const p = data.products.find(x=>x.id===it.productId);
+    const name = (p ? p.name : (it.productName || 'Устсан бараа')) + (it.size ? ' (' + it.size + ')' : '');
+    const qty = Number(it.qty)||0;
+    const unit = Math.round((Number(it.unitPrice)||0) * (1 - pct/100));
+    return { name, code: p ? (p.code||'') : '', qty, unit, total: qty * unit };
+  });
+}
+document.getElementById('orderViewBm3Btn').addEventListener('click', async () => {
+  if (!orderViewCurrentId) return;
+  const o0 = data.orders.find(x=>x.id===orderViewCurrentId);
+  if (!o0 || o0.status !== 'done') { toast('Зарлагын баримтыг зөвхөн "Дууссан" захиалгад хэвлэнэ', 'err'); return; }
+  const imgPending = [SIGN_KEY, STAMP_KEY].some(k => { const src = getStoredImg(k), h = _printImgCache[k]; return src && !(h && h.src === src && h.clean); });
+  if (imgPending) await Promise.race([Promise.all([prepPrintImg(SIGN_KEY), prepPrintImg(STAMP_KEY)]), new Promise(r => setTimeout(r, 1200))]);
+  const o = data.orders.find(x=>x.id===orderViewCurrentId); if (!o) return;
+  const shop = data.shops.find(s=>s.id===o.shopId);
+  const buyer = (shop && shop.contact) ? shop.contact : (shop ? shop.name : (o.shopName || ''));
+  const buyerReg = shop ? (shop.register || '') : '';
+  const company = getCompanyInfo();
+  const lines = bm3Lines(o);
+  const totalQty = lines.reduce((s,l)=>s+l.qty, 0);
+  const totalSum = lines.reduce((s,l)=>s+l.total, 0);
+  const rowCount = Math.max(20, lines.length);
+  let rows = '';
+  for (let i = 0; i < rowCount; i++) {
+    const l = lines[i];
+    rows += l
+      ? `<tr><td class="ctr">${i+1}</td><td>${esc(l.name)}</td><td class="ctr">${esc(l.code)}</td><td class="ctr">ш</td><td class="num">${l.qty}</td><td class="num">${money(l.unit)}</td><td class="num">${money(l.total)}</td></tr>`
+      : `<tr><td class="ctr">${i+1}</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
+  }
+  const sigSrc   = getPrintImg(SIGN_KEY);
+  const stampSrc = getPrintImg(STAMP_KEY);
+  document.getElementById('printArea').innerHTML = `
+    <div class="pa-bm3${rowCount > 26 ? ' dense' : ''}">
+      <div class="bm3-top">
+        <div class="bm3-form">НХМаягт БМ-3</div>
+        <div class="bm3-order">Сангийн сайдын 2017 оны 12 дугаар сарын<br>5-ны өдрийн 347 тоот тушаалын хавсралт</div>
+      </div>
+      <div class="bm3-title">ЗАРЛАГЫН БАРИМТ № <span class="bm3-no">${esc(o.orderNo ?? '')}</span></div>
+      <div class="bm3-parties">
+        <div class="bm3-party">
+          <div class="bm3-val">${esc(company.name || '')}</div>
+          <div class="bm3-cap">(байгууллагын нэр)</div>
+          <div class="bm3-regrow">Регистрийн № ${bm3RegBoxes(company.register)}</div>
+        </div>
+        <div class="bm3-party">
+          <div class="bm3-val">${esc(buyer)}</div>
+          <div class="bm3-cap">(худалдан авагчийн нэр)</div>
+          <div class="bm3-regrow">Регистрийн № ${bm3RegBoxes(buyerReg)}</div>
+        </div>
+      </div>
+      <div class="bm3-parties bm3-row2">
+        <div class="bm3-party"><div class="bm3-date">${esc(bm3DateText(orderDoneDate(o)))}</div></div>
+        <div class="bm3-party">
+          <div class="bm3-val">&nbsp;</div>
+          <div class="bm3-cap">(тээвэрлэгчийн хаяг, албан тушаал, нэр)</div>
+        </div>
+      </div>
+      <table class="bm3-table">
+        <colgroup><col style="width:5%"><col style="width:37%"><col style="width:12%"><col style="width:7%"><col style="width:8%"><col style="width:13%"><col style="width:18%"></colgroup>
+        <thead>
+          <tr><th rowspan="2">№</th><th rowspan="2">Материалын үнэт зүйлийн<br>нэр, зэрэг, дугаар</th><th rowspan="2">Код</th><th rowspan="2">Хэм-<br>жих<br>нэгж</th><th colspan="3">Худалдах</th></tr>
+          <tr><th>Тоо</th><th>Нэгжийн<br>үнэ</th><th>Нийт дүн</th></tr>
+        </thead>
+        <tbody>${rows}</tbody>
+        <tfoot><tr><td></td><td class="bm3-sumlbl">Дүн</td><td></td><td></td><td class="num">${totalQty}</td><td></td><td class="num">${money(totalSum)}</td></tr></tfoot>
+      </table>
+      <div class="bm3-sign">
+        <div class="bm3-stamp">Тэмдэг${stampSrc ? `<img class="bm3-stampimg" src="${stampSrc}" alt="">` : ''}</div>
+        <div class="bm3-signlines">
+          <div class="sl"><span class="lbl">Хүлээлгэн өгсөн эд хариуцагч</span><span class="dots sig">${sigSrc ? `<img src="${sigSrc}" alt="">` : ''}</span>/<span class="dots nm">${esc(REPORT_ISSUER_NAME)}</span>/</div>
+          <div class="sl"><span class="lbl">Хүлээн авагч</span><span class="dots sig"></span>/<span class="dots nm"></span>/</div>
+          <div class="sl"><span class="lbl">Шалгасан нягтлан бодогч</span><span class="dots sig"></span>/<span class="dots nm"></span>/</div>
+        </div>
+      </div>
     </div>
   `;
   printWhenImagesReady();
